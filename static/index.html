@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>Research Agent V3 · 文献问答</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <script src="/static/app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#question">跳到提问</a>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+        <span>Research Agent <small>V3</small></span>
+      </div>
+      <div class="topbar-actions">
+        <a class="mobile-library-link" href="#library-heading">文档库</a>
+        <span class="model-indicator" id="model-indicator" role="status">正在检查本地模型</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="workspace">
+    <aside class="library" aria-labelledby="library-heading">
+      <div class="library-head">
+        <h2 id="library-heading" tabindex="-1">文档库</h2>
+        <button type="button" class="button button-light" id="open-import"><span aria-hidden="true">＋</span> 导入</button>
+      </div>
+      <dl class="catalog" aria-label="文档库统计">
+        <div><dt>文档</dt><dd id="document-count">—</dd></div>
+        <div><dt>版本</dt><dd id="version-count">—</dd></div>
+        <div><dt>段落</dt><dd id="passage-count">—</dd></div>
+      </dl>
+      <div class="library-tools">
+        <button type="button" class="text-button" id="seed-demo">载入示例文档</button>
+        <button type="button" class="text-button" id="reload-library" hidden>重试</button>
+        <a class="mobile-library-link" href="#question">返回提问</a>
+      </div>
+      <p class="library-notice" id="library-notice" role="status">正在读取文档库…</p>
+      <div class="document-list" id="document-list"></div>
+    </aside>
+
+    <div class="work-area">
+      <header class="page-intro">
+        <div>
+          <h1>文献问答</h1>
+          <p>在导入的文档里查找证据，点击引用即可核对原文。</p>
+        </div>
+        <div class="paper-tabs" aria-hidden="true"><span></span><span></span><span></span></div>
+      </header>
+
+      <section aria-label="提出问题">
+        <form id="ask-form">
+          <div class="question-sheet">
+            <label for="question">你的问题</label>
+            <textarea id="question" name="question" rows="3" required placeholder="例如：当前版本的超时设置是什么？"></textarea>
+            <div class="question-footer">
+              <div class="scope">
+                <span class="scope-label">检索范围</span>
+                <span id="scope-value">各文档的当前版本</span>
+                <button type="button" class="text-button" id="clear-scope" hidden>恢复默认</button>
+              </div>
+              <div class="ask-actions">
+                <label class="sr-only" for="mode">回答方式</label>
+                <select id="mode" aria-describedby="mode-note">
+                  <option value="extract">原文摘录</option>
+                  <option value="model" disabled>Qwen 筛选</option>
+                </select>
+                <button type="submit" class="button button-primary" id="ask-submit">检索并回答</button>
+              </div>
+            </div>
+          </div>
+          <p class="mode-note" id="mode-note">原文摘录可离线运行。</p>
+          <div class="examples" id="examples" hidden>
+            <span>试问</span>
+            <div id="example-questions"></div>
+          </div>
+        </form>
+      </section>
+
+      <section class="answer-area" aria-labelledby="answer-heading">
+        <div class="answer-head">
+          <h2 id="answer-heading" tabindex="-1">答复与引用</h2>
+          <span id="answer-status" class="answer-status" role="status" hidden></span>
+        </div>
+        <div id="answer-content" aria-busy="false">
+          <div class="answer-empty">
+            <span class="empty-mark" aria-hidden="true"><i></i><i></i><i></i></span>
+            <p>提交问题后，这里会显示答复和对应的原文引用。</p>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <dialog id="import-dialog" class="dialog" aria-labelledby="import-heading">
+    <form id="import-form" class="dialog-body">
+      <header class="dialog-head">
+        <h2 id="import-heading">导入文档</h2>
+        <button type="button" class="button button-light" id="close-import">关闭</button>
+      </header>
+      <label class="field">
+        <span>文件</span>
+        <input id="import-file" type="file" accept=".md,.txt,.pdf" aria-describedby="file-note" required>
+        <small id="file-note">支持 Markdown、TXT 和含可提取文本的 PDF。单个文件最大 8 MiB。</small>
+      </label>
+      <label class="field">
+        <span>文档名称</span>
+        <input id="import-title" type="text" required>
+      </label>
+      <div class="field-grid">
+        <label class="field">
+          <span>文档标识</span>
+          <input id="import-key" type="text" maxlength="48" required aria-describedby="key-note" spellcheck="false" placeholder="例如 project-guide">
+          <small id="key-note">使用小写字母、数字和连字符。同一文档的新版本沿用同一标识。</small>
+        </label>
+        <label class="field">
+          <span>版本号</span>
+          <input id="import-version" type="text" value="v1" required>
+          <small>导入新版本后，该版本用于默认检索。</small>
+        </label>
+      </div>
+      <p id="import-status" class="operation-status" role="status"></p>
+      <div class="dialog-actions">
+        <button type="submit" class="button button-primary" id="import-submit">导入文档</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="passage-dialog" class="dialog passage-dialog" aria-labelledby="passage-heading">
+    <div class="dialog-body">
+      <header class="dialog-head">
+        <h2 id="passage-heading">原文段落</h2>
+        <form method="dialog"><button class="button button-light">关闭</button></form>
+      </header>
+      <div id="passage-content" aria-live="polite"></div>
+    </div>
+  </dialog>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "documents": [
+    {"key": "tap-watch", "title": "TapTap 游戏目录与行为分析", "version": "v2", "file": "taptap-catalog-v2.md"},
+    {"key": "tap-watch", "title": "TapTap 口碑监测台", "version": "v3", "file": "game-watch-v3.md"},
+    {"key": "trip-booking", "title": "智驾游顺风车预约", "version": "v2", "file": "trip-booking-v2.md"},
+    {"key": "retail-pipeline", "title": "零售交易离线数据管道", "version": "v2", "file": "retail-pipeline-v2.md"},
+    {"key": "research-evidence", "title": "本地资料研究证据核验", "version": "v2", "file": "research-evidence-v2.md"}
+  ]
+}

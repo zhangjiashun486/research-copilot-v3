@@ -1,0 +1,24 @@
+{
+  "verified_date": "2026-11-27",
+  "model": "Qwen3.5-9B Q6_K",
+  "provider": "Bundled llama-server on loopback",
+  "question": "智驾游预约 API 的同一幂等键用于不同操作或输入时，返回 409 的错误码叫什么？",
+  "status": "answered",
+  "invoked": true,
+  "reason": "回答和引文已逐字核对。",
+  "claims": [
+    {
+      "text": "三个 POST 都需要 `Idempotency-Key`。新操作使用新键，原请求重试沿用原键。原键和相同输入会原样返回首次业务结果，包括库存不足等业务失败。同一键用于不同操作或输入时返回 409 `IDEMPOTENCY_CONFLICT`。例如，占座重试会返回当时的 `HELD`，当前状态通过 GET 取得。结构不合法的输入返回 400，缺少车次或预约返回 404，库存不足或状态不允许时返回 409。",
+      "citations": [
+        {
+          "id": "aa920524f629412dbee64f0f5aeb34f7-10",
+          "document": "智驾游顺风车预约",
+          "docKey": "trip-booking",
+          "version": "v2",
+          "location": "第 39 行",
+          "quote": "三个 POST 都需要 `Idempotency-Key`。新操作使用新键，原请求重试沿用原键。原键和相同输入会原样返回首次业务结果，包括库存不足等业务失败。同一键用于不同操作或输入时返回 409 `IDEMPOTENCY_CONFLICT`。例如，占座重试会返回当时的 `HELD`，当前状态通过 GET 取得。结构不合法的输入返回 400，缺少车次或预约返回 404，库存不足或状态不允许时返回 409。"
+        }
+      ]
+    }
+  ]
+}

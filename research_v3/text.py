@@ -1,0 +1,180 @@
+"""Source locations and normalized tokens for versioned text passages."""
+
+from dataclasses import dataclass
+from io import BytesIO
+import re
+import unicodedata
+
+
+MAX_BYTES = 8 * 1024 * 1024
+MAX_TEXT = 750_000
+MAX_PASSAGE = 1000
+TOKEN = re.compile(r"[a-z0-9]+|[\u3400-\u9fff]+", re.IGNORECASE)
+HAN = re.compile(r"[\u3400-\u9fff]")
+HEADING = re.compile(r"^\s{0,3}#{1,6}\s+(.+?)\s*$")
+STOP = set("""
+什么 多少 哪里 怎样 怎么 如何 是否 有没有 哪些 哪个 如何 的是 的有 一共 主要
+本次 使用 用了 进行 请问 能否 有几 几项 总共 当前 的数 数据 有多少 尚未
+多少个 这是 能够 这个 这里 一条 一个 需要 时候 是否 what which how does the
+and for with was were from that who when can are use where did you it is in to of do
+""".split())
+QUESTION_WORDS = re.compile(r"设为多少|总共有多少|共有多少|有多少|是多少|多少|用了什么|是什么|叫什么|什么|"
+                            r"哪种|多久|几(?=[个条项天点秒次])|请问")
+SPECIFIC_TARGET = re.compile(r"(?:什么|哪种)(?:型号|品牌|规格)的([^？?，,。]+)")
+QUANTITY_WORDS = re.compile(r"多少|多久|几(?:个|条|项|天|点|秒|次)|how (?:many|much|long)", re.I)
+NUMERIC = re.compile(r"[0-9]|[一二三四五六七八九十百千两]+\s*(?:个|条|项|天|秒|次|分钟|小时)|每(?:秒|分钟|小时|天)")
+SENTENCES = re.compile(r"\n+|(?<=[。！？])|(?<=\.)[ \t]+(?=[A-Z])")
+MARKDOWN_ITEMS = re.compile(r"\n(?=[ \t]*(?:[-+*]|[0-9]+[.)])[ \t]+)")
+CONTEXT_NUMBERS = re.compile(r"\b(?:v|version\s+)\d+(?:\.\d+)*|\b\d{4}-\d{1,2}-\d{1,2}\b", re.I)
+UNSPECIFIED = re.compile(r"unspecified|not specified|未明确|未规定|未记录|待核实", re.I)
+
+
+class ResearchError(Exception):
+    def __init__(self, message, status=400):
+        super().__init__(message)
+        self.status = status
+
+
+@dataclass(frozen=True)
+class PassageText:
+    heading: str
+    location: str
+    text: str
+
+
+def terms(text):
+    normalized = unicodedata.normalize("NFKC", text).casefold()
+    tokens = []
+    for m in TOKEN.finditer(normalized):
+        word = m.group()
+        if HAN.match(word):
+            if len(word) == 1:
+                tokens.append(word)
+            else:
+                tokens.extend(word[i:i + 2] for i in range(len(word) - 1))
+        else:
+            tokens.append(word)
+    return tokens
+
+
+def query_terms(question):
+    observed = list(dict.fromkeys(terms(QUESTION_WORDS.sub(" ", question))))
+    filtered = [token for token in observed if token not in STOP and (len(token) > 1 or token.isdigit())]
+    return (filtered or observed)[:55]
+
+
+def focus_terms(question):
+    end = re.split(r"[，,。；;]", question.strip(" ？?。."))[-1]
+    return set(query_terms(end)[-9:])
+
+
+def quantity_pattern(question):
+    if "几点" in question:
+        return re.compile(r"\b\d{1,2}:\d{2}\b|(?:\d{1,2}|[一二三四五六七八九十两]+)\s*点(?:钟|整|半)")
+    unit = re.search(r"(?:多少|几)(天|秒|分钟|小时)", question)
+    if unit:
+        return re.compile(r"(?:\d+(?:\.\d+)?|[一二三四五六七八九十百千两]+)\s*" + unit[1])
+    return NUMERIC if QUANTITY_WORDS.search(question) else None
+
+
+def quote_options(text):
+    """A canonicalized paragraph or complete Markdown list item, including its conditions."""
+    return [value.strip() for value in MARKDOWN_ITEMS.split(text) if 8 <= len(value.strip()) <= MAX_PASSAGE]
+
+
+def supports_quantity(text, focus, pattern):
+    for sentence in SENTENCES.split(text):
+        if UNSPECIFIED.search(sentence):
+            continue
+        value = CONTEXT_NUMBERS.sub("", sentence)
+        if pattern.search(value) and len(focus.intersection(terms(value))) >= min(2, len(focus)):
+            return True
+    return False
+
+
+def _text_pages(extension, data):
+    if extension in {"md", "txt"}:
+        try:
+            val = data.decode("utf-8-sig")
+        except UnicodeError as error:
+            raise ResearchError("文本文件需要使用 UTF-8 编码。") from error
+        return [(None, val)]
+    try:
+        from pypdf import PdfReader
+    except ImportError as error:
+        raise ResearchError("导入 PDF 需先安装可选依赖 pypdf。", 422) from error
+    try:
+        reader = PdfReader(BytesIO(data))
+        if reader.is_encrypted or len(reader.pages) > 120:
+            raise ResearchError("PDF 须未加密且最多 120 页。", 422)
+        pages = []
+        length = 0
+        for number, page in enumerate(reader.pages, start=1):
+            text = page.extract_text() or ""
+            length += len(text)
+            if length > MAX_TEXT:
+                raise ResearchError("文档抽取后的文字超过上限。", 422)
+            pages.append((number, text))
+        return pages
+    except ResearchError:
+        raise
+    except Exception as error:
+        raise ResearchError("无法读取 PDF 的文字，请检查文件结构。", 422) from error
+
+
+def extract(extension, data):
+    result = []
+    for page, text in _text_pages(extension, data):
+        if len(text) > MAX_TEXT:
+            raise ResearchError("文档抽取后的文字超过上限。", 422)
+        result.extend(_blocks(text, extension == "md", page))
+    if not result:
+        raise ResearchError("文件没有可索引的文字，扫描 PDF 需先做 OCR。", 422)
+    return result
+
+
+def _blocks(text, markdown, page):
+    result = []
+    block = []
+    heading = ""
+    size = 0
+    fenced = False
+
+    def emit():
+        nonlocal size
+        if block:
+            start, end = block[0][0], block[-1][0]
+            location = f"第 {page} 页" if page is not None else (
+                f"第 {start} 行" if start == end else f"第 {start}–{end} 行")
+            original = "\n".join(value for _, value in block).strip()
+            if original:
+                result.append(PassageText(heading, location, original))
+            block.clear()
+        size = 0
+
+    for idx, line in enumerate(text.splitlines(), 1):
+        standard_heading = HEADING.match(line) if markdown and not fenced else None
+        if standard_heading:
+            emit()
+            heading = standard_heading[1].strip().rstrip("#").strip()[:180]
+            # Keep the heading itself searchable and citable only with body text.
+            continue
+        if markdown and line.lstrip().startswith("```"):
+            fenced = not fenced
+        if not line.strip():
+            if not fenced:
+                emit()
+            elif block:
+                block.append((idx, line))
+                size += 1
+            continue
+        if size + len(line) + 1 > MAX_PASSAGE:
+            emit()
+        for offset in range(0, len(line), MAX_PASSAGE):
+            segment = line[offset:offset + MAX_PASSAGE]
+            if offset:
+                emit()
+            block.append((idx, segment))
+            size += len(segment) + 1
+    emit()
+    return result
