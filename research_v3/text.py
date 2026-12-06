@@ -23,6 +23,9 @@ QUESTION_WORDS = re.compile(r"设为多少|总共有多少|共有多少|有多�
 SPECIFIC_TARGET = re.compile(r"(?:什么|哪种)(?:型号|品牌|规格)的([^？?，,。]+)")
 QUANTITY_WORDS = re.compile(r"多少|多久|几(?:个|条|项|天|点|秒|次)|how (?:many|much|long)", re.I)
 NUMERIC = re.compile(r"[0-9]|[一二三四五六七八九十百千两]+\s*(?:个|条|项|天|秒|次|分钟|小时)|每(?:秒|分钟|小时|天)")
+UPPER_BOUND = re.compile(r"最多|上限|封顶|不超过|至多|maximum|at most|no more than", re.I)
+COUNT_UNIT = re.compile(r"(?:多少|几)\s*(分钟|小时|条|个|项|次|份|行|位|天|秒)")
+NUMBER = r"(?:\d+(?:,\d{3})*(?:\.\d+)?|[零一二三四五六七八九十百千万亿两]+)"
 SENTENCES = re.compile(r"\n+|(?<=[。！？])|(?<=\.)[ \t]+(?=[A-Z])")
 MARKDOWN_ITEMS = re.compile(r"\n(?=[ \t]*(?:[-+*]|[0-9]+[.)])[ \t]+)")
 CONTEXT_NUMBERS = re.compile(r"\b(?:v|version\s+)\d+(?:\.\d+)*|\b\d{4}-\d{1,2}-\d{1,2}\b", re.I)
@@ -69,6 +72,12 @@ def focus_terms(question):
 
 
 def quantity_pattern(question):
+    if UPPER_BOUND.search(question):
+        unit = COUNT_UNIT.search(question)
+        if unit or QUANTITY_WORDS.search(question):
+            suffix = rf"\s*{unit[1]}" if unit else ""
+            gap = r"[^\d零一二三四五六七八九十百千万亿两,.!?;，。；！？\n]{0,12}"
+            return re.compile(rf"(?:{UPPER_BOUND.pattern}){gap}{NUMBER}{suffix}", re.I)
     if "几点" in question:
         return re.compile(r"\b\d{1,2}:\d{2}\b|(?:\d{1,2}|[一二三四五六七八九十两]+)\s*点(?:钟|整|半)")
     unit = re.search(r"(?:多少|几)(天|秒|分钟|小时)", question)

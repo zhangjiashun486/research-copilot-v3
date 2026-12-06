@@ -122,6 +122,17 @@ class DocumentWorkflowTest(unittest.TestCase):
         report = Research(self.library).ask("How many snapshot import retry attempts are there in v2?")
         self.assertEqual("insufficient", report["status"])
 
+    def test_retention_cap_requires_a_bound_and_the_requested_unit(self):
+        question = "隔离记录最多保留多少条？"
+        self.add("v1", "# 统计\n\n本次保留 135080 条隔离记录。隔离记录的报告最多保留四位小数。")
+        research = Research(self.library)
+        self.assertEqual("insufficient", research.ask(question)["status"])
+
+        self.add("v2", "# 配置\n\n隔离记录最多保留 100 条，超出后只保留汇总。")
+        report = research.ask(question)
+        self.assertEqual("answered", report["status"])
+        self.assertIn("最多保留 100 条", report["claims"][0]["text"])
+
     def test_site_question_does_not_return_a_simulated_offline_measurement(self):
         self.add("v3", "# 回放\n\n- 第二批为模拟变化。游戏 100289 的评分从 8.9 降到 8.1。")
         report = Research(self.library).ask("TapTap 源站上游戏 100289 的评分是多少？")

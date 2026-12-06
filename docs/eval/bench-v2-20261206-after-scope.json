@@ -1,10 +1,10 @@
 {
   "baseline": {
-    "correct": 26,
+    "correct": 27,
     "questions": 32,
     "answersCorrect": 14,
     "answerCases": 19,
-    "abstentionsCorrect": 12,
+    "abstentionsCorrect": 13,
     "abstainCases": 13,
     "citationRecallAt3Hits": 17,
     "mrrAt6": 0.8439,
@@ -14,7 +14,7 @@
         "questions": 18
       },
       "难负例": {
-        "correct": 7,
+        "correct": 8,
         "questions": 8
       },
       "版本归属": {
@@ -35,8 +35,7 @@
       "tap-catalog-session-duration",
       "retail-full-row-count",
       "trip-replay-old-state",
-      "retail-batch-id",
-      "retail-quarantine-cap"
+      "retail-batch-id"
     ],
     "cases": [
       {
@@ -54,7 +53,7 @@
             "text": "- **按游戏对比。** 只用比该游戏当前观察更新的快照产生告警。晚到的记录可查询，已发布的告警证据不回写。评论增量阈值 20，评分下降阈值 0.50，标签按规范化集合比较。",
             "citations": [
               {
-                "id": "5c4c7d3eeb854351b6a0a458ddb33323-10",
+                "id": "30fd0bd0da3c4463823b0151d7cd16a3-10",
                 "document": "TapTap 口碑监测台",
                 "docKey": "tap-watch",
                 "version": "v3",
@@ -100,7 +99,7 @@
             "text": "- 第二批为模拟变化。游戏 100289 的评分从 8.9 降到 8.1，评论量从 98 增至 132，标签新增「动作」。实测产生三种告警，各一条。再次提交同一个内容和时点得到相同任务 ID。",
             "citations": [
               {
-                "id": "5c4c7d3eeb854351b6a0a458ddb33323-15",
+                "id": "30fd0bd0da3c4463823b0151d7cd16a3-15",
                 "document": "TapTap 口碑监测台",
                 "docKey": "tap-watch",
                 "version": "v3",
@@ -146,7 +145,7 @@
             "text": "- 第三批是更早的模拟数据。实测 1 条晚到记录进入该游戏时间线，最新评分保持 8.1，新增告警为 0。",
             "citations": [
               {
-                "id": "5c4c7d3eeb854351b6a0a458ddb33323-15",
+                "id": "30fd0bd0da3c4463823b0151d7cd16a3-15",
                 "document": "TapTap 口碑监测台",
                 "docKey": "tap-watch",
                 "version": "v3",
@@ -224,7 +223,7 @@
             "text": "- 原文件再次导入返回 `SKIPPED`，沿用同一批次。随后请求真实端口的 `/api/insights` 确认 10,219 款游戏、42,629 条标签关系和 1 个已应用批次。",
             "citations": [
               {
-                "id": "55d904d516054045ac302f9860cf2f71-16",
+                "id": "ac3b69a524be43b38c8c4d8b784a8cb7-16",
                 "document": "TapTap 游戏目录与行为分析",
                 "docKey": "tap-watch",
                 "version": "v2",
@@ -302,7 +301,7 @@
             "text": "- 两线程争同一最后席位得到一个 201、一个 409。相同键并发创建一个预约、一条事件。确认和取消并发后，终态与库存一致。",
             "citations": [
               {
-                "id": "40675d79be154e8eadea4985fe71bbc0-16",
+                "id": "32498740cfbb4346aab30f618d4ce9b2-16",
                 "document": "智驾游顺风车预约",
                 "docKey": "trip-booking",
                 "version": "v2",
@@ -348,7 +347,7 @@
             "text": "`HELD` 与 `CONFIRMED` 占用座位。取消将座位还给车次。当前时间等于或超过截止时间时，仍处于 `HELD` 的预约变为 `EXPIRED`。每次写请求先检查该车次的到期占座，默认每秒运行一次定时扫描。查询只读取已提交的状态，因此刚到截止时间的占座可能在扫描提交前短暂显示为 `HELD`。",
             "citations": [
               {
-                "id": "40675d79be154e8eadea4985fe71bbc0-11",
+                "id": "32498740cfbb4346aab30f618d4ce9b2-11",
                 "document": "智驾游顺风车预约",
                 "docKey": "trip-booking",
                 "version": "v2",
@@ -394,7 +393,7 @@
             "text": "三个 POST 都需要 `Idempotency-Key`。新操作使用新键，原请求重试沿用原键。原键和相同输入会原样返回首次业务结果，包括库存不足等业务失败。同一键用于不同操作或输入时返回 409 `IDEMPOTENCY_CONFLICT`。例如，占座重试会返回当时的 `HELD`，当前状态通过 GET 取得。结构不合法的输入返回 400，缺少车次或预约返回 404，库存不足或状态不允许时返回 409。",
             "citations": [
               {
-                "id": "40675d79be154e8eadea4985fe71bbc0-10",
+                "id": "32498740cfbb4346aab30f618d4ce9b2-10",
                 "document": "智驾游顺风车预约",
                 "docKey": "trip-booking",
                 "version": "v2",
@@ -472,7 +471,7 @@
             "text": "样本共 10 条输入记录，5 条交易、5 条隔离。净销售额 £2.9636，其中销售总额 £3.2104，扣减退货 £0.2468。样本含重复票据行、跨行字段、零价和五类错误。重跑第一条命令，`status` 会显示 `replayed`，`batch` 保持不变。",
             "citations": [
               {
-                "id": "590c5986896740298eb1cd0b9177fa0c-5",
+                "id": "0fa5a7ae33ae4a03ae382e980265e36a-5",
                 "document": "零售交易离线数据管道",
                 "docKey": "retail-pipeline",
                 "version": "v2",
@@ -518,7 +517,7 @@
             "text": "- Parquet 实际回读 406,828 条有效记录，金额类型为 `decimal128(19,4)`。独立回读的销售、退货和净额均与原 CSV 复算一致。生成文件大小 11,352,147 字节。",
             "citations": [
               {
-                "id": "590c5986896740298eb1cd0b9177fa0c-18",
+                "id": "0fa5a7ae33ae4a03ae382e980265e36a-18",
                 "document": "零售交易离线数据管道",
                 "docKey": "retail-pipeline",
                 "version": "v2",
@@ -564,7 +563,7 @@
             "text": "2026-11-27 在 Windows Python 3.13.9 实测通过 14 项自动化测试和 16/16 个离线评测案例。字段结果完全匹配 20/20，检索命中 27 条（27 条标签、27 条返回），回答引用命中 11/11。连续两次离线评测生成的报告内容一致。可以直接看 [混合结果演示](reports/示例报告.md) 和 [离线评测明细](reports/离线评测.md)。这些结果对应当前模拟语料与标签。",
             "citations": [
               {
-                "id": "103fd797bb1a43bda7af386b63b64b69-10",
+                "id": "2fb2fccbf3fe4e909ded14efd64e0d89-10",
                 "document": "本地资料研究证据核验",
                 "docKey": "research-evidence",
                 "version": "v2",
@@ -610,7 +609,7 @@
             "text": "2026-11-27 使用本机已有 Qwen3.5-9B（Q6_K）与 llama-server，在临时本机端口 18765 完成一次端到端实测。问题是合成的「极光服务第二版日志保留期」，模型返回「30 天」及两条精确引文，核验通过。结果见 [本地模型实测 JSON](reports/本地模型实测-20261127.json)。这是一条真实模型样例，16 个离线案例则衡量当前语料上的证据规则。验收后已关闭临时模型服务。",
             "citations": [
               {
-                "id": "103fd797bb1a43bda7af386b63b64b69-14",
+                "id": "2fb2fccbf3fe4e909ded14efd64e0d89-14",
                 "document": "本地资料研究证据核验",
                 "docKey": "research-evidence",
                 "version": "v2",
@@ -848,7 +847,7 @@
             "text": "- 第三批是更早的模拟数据。实测 1 条晚到记录进入该游戏时间线，最新评分保持 8.1，新增告警为 0。",
             "citations": [
               {
-                "id": "5c4c7d3eeb854351b6a0a458ddb33323-15",
+                "id": "30fd0bd0da3c4463823b0151d7cd16a3-15",
                 "document": "TapTap 口碑监测台",
                 "docKey": "tap-watch",
                 "version": "v3",
@@ -958,7 +957,7 @@
             "text": "- [CatalogImport.java](src/main/java/dev/gamecatalog/CatalogImport.java) 分批读取 JSONL，首条有效游戏记录优先，隔离坏行。先计算文件 SHA-256，锁住导入入口后才判断是否重放，解析时再次计算指纹。如果读取期间文件变化，或中途出现数据库错误，整批回滚。每批最多保存前 100 条坏行原因，汇总计数包含所有坏行。更新触及的游戏和标签，原库中其他游戏继续保留。",
             "citations": [
               {
-                "id": "55d904d516054045ac302f9860cf2f71-10",
+                "id": "ac3b69a524be43b38c8c4d8b784a8cb7-10",
                 "document": "TapTap 游戏目录与行为分析",
                 "docKey": "tap-watch",
                 "version": "v2",
@@ -1004,7 +1003,7 @@
             "text": "`HELD` 与 `CONFIRMED` 占用座位。取消将座位还给车次。当前时间等于或超过截止时间时，仍处于 `HELD` 的预约变为 `EXPIRED`。每次写请求先检查该车次的到期占座，默认每秒运行一次定时扫描。查询只读取已提交的状态，因此刚到截止时间的占座可能在扫描提交前短暂显示为 `HELD`。",
             "citations": [
               {
-                "id": "40675d79be154e8eadea4985fe71bbc0-11",
+                "id": "32498740cfbb4346aab30f618d4ce9b2-11",
                 "document": "智驾游顺风车预约",
                 "docKey": "trip-booking",
                 "version": "v2",
@@ -1137,25 +1136,11 @@
         "question": "零售数据管道 V2 的隔离记录最多保留多少条？",
         "expected": "abstain",
         "expectedExcerpt": null,
-        "observed": "answered",
-        "correct": false,
+        "observed": "insufficient",
+        "correct": true,
         "referenceRank": null,
-        "reason": "根据匹配到的原文摘录。",
-        "claims": [
-          {
-            "text": "- 541,908 条输入记录 = 406,828 条有效记录 + 135,080 条隔离记录。本文件的隔离记录均缺少客户编号。",
-            "citations": [
-              {
-                "id": "590c5986896740298eb1cd0b9177fa0c-18",
-                "document": "零售交易离线数据管道",
-                "docKey": "retail-pipeline",
-                "version": "v2",
-                "location": "第 80–84 行",
-                "quote": "- 541,908 条输入记录 = 406,828 条有效记录 + 135,080 条隔离记录。本文件的隔离记录均缺少客户编号。"
-              }
-            ]
-          }
-        ],
+        "reason": "现有文档没有足够匹配的原文。",
+        "claims": [],
         "topLocation": [
           {
             "document": "零售交易离线数据管道",
@@ -1257,11 +1242,11 @@
     ]
   },
   "hybrid": {
-    "correct": 29,
+    "correct": 30,
     "questions": 32,
     "answersCorrect": 17,
     "answerCases": 19,
-    "abstentionsCorrect": 12,
+    "abstentionsCorrect": 13,
     "abstainCases": 13,
     "citationRecallAt3Hits": 19,
     "mrrAt6": 0.9386,
@@ -1271,7 +1256,7 @@
         "questions": 18
       },
       "难负例": {
-        "correct": 7,
+        "correct": 8,
         "questions": 8
       },
       "版本归属": {
@@ -1289,8 +1274,7 @@
     },
     "failedIds": [
       "trip-replay-old-state",
-      "retail-batch-id",
-      "retail-quarantine-cap"
+      "retail-batch-id"
     ],
     "cases": [
       {
@@ -1308,7 +1292,7 @@
             "text": "- **按游戏对比。** 只用比该游戏当前观察更新的快照产生告警。晚到的记录可查询，已发布的告警证据不回写。评论增量阈值 20，评分下降阈值 0.50，标签按规范化集合比较。",
             "citations": [
               {
-                "id": "5c4c7d3eeb854351b6a0a458ddb33323-10",
+                "id": "30fd0bd0da3c4463823b0151d7cd16a3-10",
                 "document": "TapTap 口碑监测台",
                 "docKey": "tap-watch",
                 "version": "v3",
@@ -1354,7 +1338,7 @@
             "text": "- 第二批为模拟变化。游戏 100289 的评分从 8.9 降到 8.1，评论量从 98 增至 132，标签新增「动作」。实测产生三种告警，各一条。再次提交同一个内容和时点得到相同任务 ID。",
             "citations": [
               {
-                "id": "5c4c7d3eeb854351b6a0a458ddb33323-15",
+                "id": "30fd0bd0da3c4463823b0151d7cd16a3-15",
                 "document": "TapTap 口碑监测台",
                 "docKey": "tap-watch",
                 "version": "v3",
@@ -1400,7 +1384,7 @@
             "text": "- 第三批是更早的模拟数据。实测 1 条晚到记录进入该游戏时间线，最新评分保持 8.1，新增告警为 0。",
             "citations": [
               {
-                "id": "5c4c7d3eeb854351b6a0a458ddb33323-15",
+                "id": "30fd0bd0da3c4463823b0151d7cd16a3-15",
                 "document": "TapTap 口碑监测台",
                 "docKey": "tap-watch",
                 "version": "v3",
@@ -1446,7 +1430,7 @@
             "text": "- 最终 `mvn -o -B package` 运行 11 项真实 MySQL 集成测试，全部通过。覆盖快照证据、重复请求、同一时点冲突、旧批次、部分坏行、故障回滚与重试、任务中断后重新领取、并发复核和告警分页。",
             "citations": [
               {
-                "id": "5c4c7d3eeb854351b6a0a458ddb33323-17",
+                "id": "30fd0bd0da3c4463823b0151d7cd16a3-17",
                 "document": "TapTap 口碑监测台",
                 "docKey": "tap-watch",
                 "version": "v3",
@@ -1492,7 +1476,7 @@
             "text": "- 原文件再次导入返回 `SKIPPED`，沿用同一批次。随后请求真实端口的 `/api/insights` 确认 10,219 款游戏、42,629 条标签关系和 1 个已应用批次。",
             "citations": [
               {
-                "id": "55d904d516054045ac302f9860cf2f71-16",
+                "id": "ac3b69a524be43b38c8c4d8b784a8cb7-16",
                 "document": "TapTap 游戏目录与行为分析",
                 "docKey": "tap-watch",
                 "version": "v2",
@@ -1538,7 +1522,7 @@
             "text": "- [CatalogApi.java](src/main/java/dev/gamecatalog/CatalogApi.java) 和 [ActorInteractions.java](src/main/java/dev/gamecatalog/ActorInteractions.java) 处理匿名设备会话、私有清单和写入。随机会话令牌只返回给客户端，数据库保存 SHA-256 指纹；会话有效期 30 天。同一浏览键用于不同游戏返回 409。同一用户的两个不同状态请求按数据库最后完成的写入生效。",
             "citations": [
               {
-                "id": "55d904d516054045ac302f9860cf2f71-10",
+                "id": "ac3b69a524be43b38c8c4d8b784a8cb7-10",
                 "document": "TapTap 游戏目录与行为分析",
                 "docKey": "tap-watch",
                 "version": "v2",
@@ -1584,7 +1568,7 @@
             "text": "- 两线程争同一最后席位得到一个 201、一个 409。相同键并发创建一个预约、一条事件。确认和取消并发后，终态与库存一致。",
             "citations": [
               {
-                "id": "40675d79be154e8eadea4985fe71bbc0-16",
+                "id": "32498740cfbb4346aab30f618d4ce9b2-16",
                 "document": "智驾游顺风车预约",
                 "docKey": "trip-booking",
                 "version": "v2",
@@ -1630,7 +1614,7 @@
             "text": "`HELD` 与 `CONFIRMED` 占用座位。取消将座位还给车次。当前时间等于或超过截止时间时，仍处于 `HELD` 的预约变为 `EXPIRED`。每次写请求先检查该车次的到期占座，默认每秒运行一次定时扫描。查询只读取已提交的状态，因此刚到截止时间的占座可能在扫描提交前短暂显示为 `HELD`。",
             "citations": [
               {
-                "id": "40675d79be154e8eadea4985fe71bbc0-11",
+                "id": "32498740cfbb4346aab30f618d4ce9b2-11",
                 "document": "智驾游顺风车预约",
                 "docKey": "trip-booking",
                 "version": "v2",
@@ -1676,7 +1660,7 @@
             "text": "三个 POST 都需要 `Idempotency-Key`。新操作使用新键，原请求重试沿用原键。原键和相同输入会原样返回首次业务结果，包括库存不足等业务失败。同一键用于不同操作或输入时返回 409 `IDEMPOTENCY_CONFLICT`。例如，占座重试会返回当时的 `HELD`，当前状态通过 GET 取得。结构不合法的输入返回 400，缺少车次或预约返回 404，库存不足或状态不允许时返回 409。",
             "citations": [
               {
-                "id": "40675d79be154e8eadea4985fe71bbc0-10",
+                "id": "32498740cfbb4346aab30f618d4ce9b2-10",
                 "document": "智驾游顺风车预约",
                 "docKey": "trip-booking",
                 "version": "v2",
@@ -1722,7 +1706,7 @@
             "text": "- 541,908 条输入记录 = 406,828 条有效记录 + 135,080 条隔离记录。本文件的隔离记录均缺少客户编号。",
             "citations": [
               {
-                "id": "590c5986896740298eb1cd0b9177fa0c-18",
+                "id": "0fa5a7ae33ae4a03ae382e980265e36a-18",
                 "document": "零售交易离线数据管道",
                 "docKey": "retail-pipeline",
                 "version": "v2",
@@ -1768,7 +1752,7 @@
             "text": "样本共 10 条输入记录，5 条交易、5 条隔离。净销售额 £2.9636，其中销售总额 £3.2104，扣减退货 £0.2468。样本含重复票据行、跨行字段、零价和五类错误。重跑第一条命令，`status` 会显示 `replayed`，`batch` 保持不变。",
             "citations": [
               {
-                "id": "590c5986896740298eb1cd0b9177fa0c-5",
+                "id": "0fa5a7ae33ae4a03ae382e980265e36a-5",
                 "document": "零售交易离线数据管道",
                 "docKey": "retail-pipeline",
                 "version": "v2",
@@ -1814,7 +1798,7 @@
             "text": "- Parquet 实际回读 406,828 条有效记录，金额类型为 `decimal128(19,4)`。独立回读的销售、退货和净额均与原 CSV 复算一致。生成文件大小 11,352,147 字节。",
             "citations": [
               {
-                "id": "590c5986896740298eb1cd0b9177fa0c-18",
+                "id": "0fa5a7ae33ae4a03ae382e980265e36a-18",
                 "document": "零售交易离线数据管道",
                 "docKey": "retail-pipeline",
                 "version": "v2",
@@ -1860,7 +1844,7 @@
             "text": "2026-11-27 在 Windows Python 3.13.9 实测通过 14 项自动化测试和 16/16 个离线评测案例。字段结果完全匹配 20/20，检索命中 27 条（27 条标签、27 条返回），回答引用命中 11/11。连续两次离线评测生成的报告内容一致。可以直接看 [混合结果演示](reports/示例报告.md) 和 [离线评测明细](reports/离线评测.md)。这些结果对应当前模拟语料与标签。",
             "citations": [
               {
-                "id": "103fd797bb1a43bda7af386b63b64b69-10",
+                "id": "2fb2fccbf3fe4e909ded14efd64e0d89-10",
                 "document": "本地资料研究证据核验",
                 "docKey": "research-evidence",
                 "version": "v2",
@@ -1906,7 +1890,7 @@
             "text": "2026-11-27 使用本机已有 Qwen3.5-9B（Q6_K）与 llama-server，在临时本机端口 18765 完成一次端到端实测。问题是合成的「极光服务第二版日志保留期」，模型返回「30 天」及两条精确引文，核验通过。结果见 [本地模型实测 JSON](reports/本地模型实测-20261127.json)。这是一条真实模型样例，16 个离线案例则衡量当前语料上的证据规则。验收后已关闭临时模型服务。",
             "citations": [
               {
-                "id": "103fd797bb1a43bda7af386b63b64b69-14",
+                "id": "2fb2fccbf3fe4e909ded14efd64e0d89-14",
                 "document": "本地资料研究证据核验",
                 "docKey": "research-evidence",
                 "version": "v2",
@@ -2144,7 +2128,7 @@
             "text": "- 第三批是更早的模拟数据。实测 1 条晚到记录进入该游戏时间线，最新评分保持 8.1，新增告警为 0。",
             "citations": [
               {
-                "id": "5c4c7d3eeb854351b6a0a458ddb33323-15",
+                "id": "30fd0bd0da3c4463823b0151d7cd16a3-15",
                 "document": "TapTap 口碑监测台",
                 "docKey": "tap-watch",
                 "version": "v3",
@@ -2254,7 +2238,7 @@
             "text": "- [CatalogImport.java](src/main/java/dev/gamecatalog/CatalogImport.java) 分批读取 JSONL，首条有效游戏记录优先，隔离坏行。先计算文件 SHA-256，锁住导入入口后才判断是否重放，解析时再次计算指纹。如果读取期间文件变化，或中途出现数据库错误，整批回滚。每批最多保存前 100 条坏行原因，汇总计数包含所有坏行。更新触及的游戏和标签，原库中其他游戏继续保留。",
             "citations": [
               {
-                "id": "55d904d516054045ac302f9860cf2f71-10",
+                "id": "ac3b69a524be43b38c8c4d8b784a8cb7-10",
                 "document": "TapTap 游戏目录与行为分析",
                 "docKey": "tap-watch",
                 "version": "v2",
@@ -2300,7 +2284,7 @@
             "text": "`HELD` 与 `CONFIRMED` 占用座位。取消将座位还给车次。当前时间等于或超过截止时间时，仍处于 `HELD` 的预约变为 `EXPIRED`。每次写请求先检查该车次的到期占座，默认每秒运行一次定时扫描。查询只读取已提交的状态，因此刚到截止时间的占座可能在扫描提交前短暂显示为 `HELD`。",
             "citations": [
               {
-                "id": "40675d79be154e8eadea4985fe71bbc0-11",
+                "id": "32498740cfbb4346aab30f618d4ce9b2-11",
                 "document": "智驾游顺风车预约",
                 "docKey": "trip-booking",
                 "version": "v2",
@@ -2433,25 +2417,11 @@
         "question": "零售数据管道 V2 的隔离记录最多保留多少条？",
         "expected": "abstain",
         "expectedExcerpt": null,
-        "observed": "answered",
-        "correct": false,
+        "observed": "insufficient",
+        "correct": true,
         "referenceRank": null,
-        "reason": "根据匹配到的原文摘录。",
-        "claims": [
-          {
-            "text": "- 541,908 条输入记录 = 406,828 条有效记录 + 135,080 条隔离记录。本文件的隔离记录均缺少客户编号。",
-            "citations": [
-              {
-                "id": "590c5986896740298eb1cd0b9177fa0c-18",
-                "document": "零售交易离线数据管道",
-                "docKey": "retail-pipeline",
-                "version": "v2",
-                "location": "第 80–84 行",
-                "quote": "- 541,908 条输入记录 = 406,828 条有效记录 + 135,080 条隔离记录。本文件的隔离记录均缺少客户编号。"
-              }
-            ]
-          }
-        ],
+        "reason": "现有文档没有足够匹配的原文。",
+        "claims": [],
         "topLocation": [
           {
             "document": "零售交易离线数据管道",
