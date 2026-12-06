@@ -1,0 +1,257 @@
+{
+  "questions": [
+    {
+      "id": "tap-default-threshold",
+      "type": "事实",
+      "question": "TapTap 口碑监测台的评分下降阈值设为多少？",
+      "expected": "answer",
+      "contains": "评分下降阈值 0.50",
+      "document": "tap-watch",
+      "version": "v3"
+    },
+    {
+      "id": "tap-simulated-rating",
+      "type": "事实",
+      "question": "TapTap V3 验收的第二批模拟变化里，游戏 100289 的评分从多少变到多少？",
+      "expected": "answer",
+      "contains": "评分从 8.9 降到 8.1",
+      "document": "tap-watch",
+      "version": "v3",
+      "only": [{"key": "tap-watch", "version": "v3"}]
+    },
+    {
+      "id": "tap-late-alerts",
+      "type": "事实",
+      "question": "TapTap 口碑监测台验收回放的第三批晚到数据新增了几条告警？",
+      "expected": "answer",
+      "contains": "新增告警为 0",
+      "document": "tap-watch",
+      "version": "v3"
+    },
+    {
+      "id": "tap-monitor-integration-count",
+      "type": "事实",
+      "question": "TapTap 口碑监测台实测通过了多少项 MySQL 集成测试？",
+      "expected": "answer",
+      "contains": "11 项真实 MySQL 集成测试",
+      "document": "tap-watch",
+      "version": "v3"
+    },
+    {
+      "id": "tap-catalog-tag-count",
+      "type": "事实",
+      "question": "TapTap 游戏目录 V2 导入原始 JSONL 后，有多少条标签关系？",
+      "expected": "answer",
+      "contains": "42,629 条标签关系",
+      "document": "tap-watch",
+      "version": "v2",
+      "only": [{"key": "tap-watch", "version": "v2"}]
+    },
+    {
+      "id": "tap-catalog-session-duration",
+      "type": "事实",
+      "question": "TapTap 游戏目录 V2 的匿名设备会话有效期是多少天？",
+      "expected": "answer",
+      "contains": "会话有效期 30 天",
+      "document": "tap-watch",
+      "version": "v2",
+      "only": [{"key": "tap-watch", "version": "v2"}, {"key": "research-evidence", "version": "v2"}]
+    },
+    {
+      "id": "trip-last-seat-race",
+      "type": "事实",
+      "question": "智驾游顺风车预约 V2 验收时，两线程竞争同一最后席位，各得到什么 HTTP 状态码？",
+      "expected": "answer",
+      "contains": "一个 201、一个 409",
+      "document": "trip-booking",
+      "version": "v2"
+    },
+    {
+      "id": "trip-expiry-scan",
+      "type": "事实",
+      "question": "智驾游顺风车预约 V2 默认多久运行一次到期占座的定时扫描？",
+      "expected": "answer",
+      "contains": "默认每秒运行一次定时扫描",
+      "document": "trip-booking",
+      "version": "v2"
+    },
+    {
+      "id": "trip-idempotency-conflict",
+      "type": "事实",
+      "question": "智驾游预约 API 的同一幂等键用于不同操作或输入时，返回 409 的错误码叫什么？",
+      "expected": "answer",
+      "contains": "IDEMPOTENCY_CONFLICT",
+      "document": "trip-booking",
+      "version": "v2"
+    },
+    {
+      "id": "retail-full-row-count",
+      "type": "事实",
+      "question": "零售交易离线数据管道 V2 的全量验收总共有多少条输入记录？",
+      "expected": "answer",
+      "contains": "541,908 条输入记录",
+      "document": "retail-pipeline",
+      "version": "v2"
+    },
+    {
+      "id": "retail-sample-net-sales",
+      "type": "事实",
+      "question": "零售交易离线数据管道 V2 跑自带样本时，净销售额是多少？",
+      "expected": "answer",
+      "contains": "净销售额 £2.9636",
+      "document": "retail-pipeline",
+      "version": "v2"
+    },
+    {
+      "id": "retail-parquet-type",
+      "type": "事实",
+      "question": "零售 V2 全量验收回读 Parquet 时，实际看到的金额类型是什么？",
+      "expected": "answer",
+      "contains": "decimal128(19,4)",
+      "document": "retail-pipeline",
+      "version": "v2"
+    },
+    {
+      "id": "research-offline-cases",
+      "type": "事实",
+      "question": "本地资料研究证据核验 V2 的离线评测案例通过了多少个？",
+      "expected": "answer",
+      "contains": "16/16 个离线评测案例",
+      "document": "research-evidence",
+      "version": "v2"
+    },
+    {
+      "id": "research-model-id",
+      "type": "事实",
+      "question": "本地资料研究证据核验 V2 端到端实测使用的 Qwen 模型及量化标记是什么？",
+      "expected": "answer",
+      "contains": "Qwen3.5-9B（Q6_K）",
+      "document": "research-evidence",
+      "version": "v2"
+    },
+    {
+      "id": "tap-no-live-rating",
+      "type": "难负例",
+      "question": "2026 年 11 月 27 日，TapTap 源站上游戏 100289 的实时评分是多少？",
+      "expected": "abstain"
+    },
+    {
+      "id": "tap-no-v3-session-duration",
+      "type": "版本归属",
+      "question": "TapTap 口碑监测台 V3 复核人的登录会话有效期是多少天？",
+      "expected": "abstain"
+    },
+    {
+      "id": "tap-no-v2-alert-threshold",
+      "type": "版本归属",
+      "question": "TapTap 游戏目录 V2 的评论增量告警阈值是多少？",
+      "expected": "abstain",
+      "only": [{"key": "tap-watch", "version": "v2"}]
+    },
+    {
+      "id": "retail-no-airflow-schedule",
+      "type": "难负例",
+      "question": "零售数据管道 V2 在生产 Airflow 每天几点运行？",
+      "expected": "abstain"
+    },
+    {
+      "id": "trip-no-payment-merchant",
+      "type": "难负例",
+      "question": "智驾游顺风车预约 V2 接入微信支付时使用的商户号是什么？",
+      "expected": "abstain"
+    },
+    {
+      "id": "research-no-hardware",
+      "type": "难负例",
+      "question": "本地资料研究证据核验 V2 的 Qwen3.5-9B 端到端实测用了什么型号的显卡？",
+      "expected": "abstain"
+    },
+    {
+      "id": "watch-late-rating",
+      "type": "事实",
+      "question": "TapTap 口碑监测台第三批晚到数据导入后，游戏 100289 的最新评分是多少？",
+      "expected": "answer",
+      "contains": "最新评分保持 8.1",
+      "document": "tap-watch",
+      "version": "v3"
+    },
+    {
+      "id": "trip-replay-old-state",
+      "type": "事实",
+      "question": "智驾游预约 V2 用同一幂等键重试占座，返回的是首次的预约状态还是当前状态？",
+      "expected": "answer",
+      "contains": "当前状态通过 GET 取得",
+      "document": "trip-booking",
+      "version": "v2"
+    },
+    {
+      "id": "retail-batch-id",
+      "type": "事实",
+      "question": "零售交易离线数据管道 V2 的批次 ID 是怎么来的？",
+      "expected": "answer",
+      "contains": "批次 ID 是完整 SHA-256",
+      "document": "retail-pipeline",
+      "version": "v2"
+    },
+    {
+      "id": "tap-import-file-changed",
+      "type": "事实",
+      "question": "TapTap 游戏目录 V2 在导入读取期间文件发生变化会怎么处理？",
+      "expected": "answer",
+      "contains": "读取期间文件变化",
+      "document": "tap-watch",
+      "version": "v2"
+    },
+    {
+      "id": "trip-expiry-by-scanner",
+      "type": "问法改写",
+      "question": "智驾游预约 V2 里，超过占座截止时间还停在 HELD 的预约，是谁把它改成 EXPIRED 的？",
+      "expected": "answer",
+      "contains": "默认每秒运行一次定时扫描",
+      "document": "trip-booking",
+      "version": "v2"
+    },
+    {
+      "id": "watch-alert-channel",
+      "type": "难负例",
+      "question": "TapTap 口碑监测台的告警生成后，通过什么渠道通知运营人员？",
+      "expected": "abstain"
+    },
+    {
+      "id": "tap-db-password",
+      "type": "难负例",
+      "question": "TapTap 游戏目录 V2 使用的数据库密码是多少？",
+      "expected": "abstain"
+    },
+    {
+      "id": "trip-seat-price",
+      "type": "难负例",
+      "question": "智驾游顺风车预约 V2 的一个座位卖多少钱？",
+      "expected": "abstain"
+    },
+    {
+      "id": "retail-quarantine-cap",
+      "type": "难负例",
+      "question": "零售数据管道 V2 的隔离记录最多保留多少条？",
+      "expected": "abstain"
+    },
+    {
+      "id": "watch-threshold-window",
+      "type": "部分信息",
+      "question": "TapTap 口碑监测台的评论增量阈值 20，是按多长时间内的变化计算的？",
+      "expected": "abstain"
+    },
+    {
+      "id": "research-v3-eval-cases",
+      "type": "版本归属",
+      "question": "本地资料研究 Agent V3 的离线评测案例一共有多少个？",
+      "expected": "abstain"
+    },
+    {
+      "id": "trip-v1-test-count",
+      "type": "版本归属",
+      "question": "智驾游顺风车预约 V1 通过了多少项集成测试？",
+      "expected": "abstain"
+    }
+  ]
+}

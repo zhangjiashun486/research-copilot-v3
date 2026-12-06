@@ -24,6 +24,9 @@ def load_questions(path):
             raise ResearchError(f"评测题 {key} 的问题格式无效。")
         if expected not in ("answer", "abstain"):
             raise ResearchError(f"评测题 {key} 须标记 answer 或 abstain。")
+        kind = item.get("type", "未分类")
+        if not isinstance(kind, str) or not kind.strip():
+            raise ResearchError(f"评测题 {key} 的题型必须是非空字符串。")
         excerpt = item.get("contains")
         if expected == "answer" and (not isinstance(excerpt, str) or not excerpt.strip()):
             raise ResearchError(f"评测题 {key} 缺少非空标注原文。")
@@ -61,7 +64,8 @@ def evaluate(library, questions):
                                   if located(ref) and item["contains"] in ref["text"]), None)
             else:
                 correct = report["status"] == "insufficient"
-            results.append({"id": item["id"], "question": item["question"], "expected": item["expected"],
+            results.append({"id": item["id"], "type": item.get("type", "未分类"),
+                            "question": item["question"], "expected": item["expected"],
                             "expectedExcerpt": item.get("contains"), "observed": report["status"],
                             "correct": correct, "referenceRank": good_rank, "reason": report["reason"],
                             "claims": report["claims"],
@@ -69,6 +73,11 @@ def evaluate(library, questions):
                                             for ref in report["evidence"][:3]]})
         positive = [row for row in results if row["expected"] == "answer"]
         negative = [row for row in results if row["expected"] == "abstain"]
+        by_type = {}
+        for row in results:
+            group = by_type.setdefault(row["type"], {"correct": 0, "questions": 0})
+            group["questions"] += 1
+            group["correct"] += 1 if row["correct"] else 0
         totals[strategy] = {
             "correct": sum(row["correct"] for row in results), "questions": len(results),
             "answersCorrect": sum(row["correct"] for row in positive), "answerCases": len(positive),
@@ -76,6 +85,8 @@ def evaluate(library, questions):
             "citationRecallAt3Hits": sum((row["referenceRank"] or 100) <= 3 for row in positive),
             "mrrAt6": round(fsum(1 / row["referenceRank"] for row in positive if row["referenceRank"])
                             / max(1, len(positive)), 4),
+            "byType": by_type,
+            "failedIds": [row["id"] for row in results if not row["correct"]],
             "cases": results,
         }
     return totals
@@ -92,7 +103,11 @@ def markdown(result):
                        f"- 命中标注答句和正确版本 {score['answersCorrect']}/{score['answerCases']}",
                        f"- 证据不足时正确拒答 {score['abstentionsCorrect']}/{score['abstainCases']}",
                        f"- 正例原文前三命中 {score['citationRecallAt3Hits']}/{score['answerCases']}",
-                       f"- MRR@6 {score['mrrAt6']}", ""])
+                       f"- MRR@6 {score['mrrAt6']}", "",
+                       "| 题型 | 通过 |", "| --- | --- |"])
+        for kind, group in score["byType"].items():
+            output.append(f"| {kind} | {group['correct']}/{group['questions']} |")
+        output.append("")
         for item in score["cases"]:
             state = "通过" if item["correct"] else "未通过"
             rank = item["referenceRank"]
