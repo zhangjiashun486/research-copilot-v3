@@ -110,6 +110,13 @@ class DocumentWorkflowTest(unittest.TestCase):
         self.assertEqual("insufficient", report["status"])
         self.assertEqual([], report["claims"])
 
+    def test_named_old_revision_is_searched_instead_of_current(self):
+        self.add("v2", "# 导入\n\n读取期间文件变化时整批回滚。", key="taptap", title="TapTap 目录")
+        self.add("v3", "# 导入\n\n读取期间文件变化时跳过坏行。", key="taptap", title="TapTap 目录")
+        report = Research(self.library).ask("TapTap 目录 V2 导入读取期间文件变化怎么处理？")
+        self.assertEqual("answered", report["status"])
+        self.assertIn("整批回滚", report["claims"][0]["text"])
+
     def test_quantity_gate_does_not_treat_a_version_as_an_answer(self):
         self.add("v2", "# Restore\n\nSnapshot import retry count is unspecified. Service version 2 runs on a separate host.")
         report = Research(self.library).ask("How many snapshot import retry attempts are there in v2?")

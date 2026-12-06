@@ -51,15 +51,15 @@ class Search:
         if strategy not in {"baseline", "hybrid"}:
             raise ResearchError("未知检索策略。")
         with self.library.connect(transaction="BEGIN") as conn:
-            query_scope, params = self.scope(conn, version_ids)
+            names = named_sources(conn, question)
+            revisions = tuple(dict.fromkeys(REVISION.findall(question.casefold())))
+            query_scope, params = self.scope(conn, version_ids, names, revisions)
             if not q_terms:
                 return []
-            revisions = tuple(dict.fromkeys(REVISION.findall(question.casefold())))
             if revisions:
                 labels = ",".join("?" for _ in revisions)
                 query_scope += f" AND lower(v.revision) IN ({labels})"
                 params += revisions
-            names = named_sources(conn, question)
             if names:
                 selected = ",".join("?" for _ in names)
                 query_scope += f" AND v.doc_key IN ({selected})"
@@ -117,8 +117,10 @@ class Search:
         return ranked[:limit]
 
     @staticmethod
-    def scope(conn, ids):
+    def scope(conn, ids, names=(), revisions=()):
         if ids is None or ids == []:
+            if revisions and names:
+                return Search.revision_scope(conn, names, revisions)
             return "v.id IN (SELECT active_version FROM documents)", ()
         if not isinstance(ids, list) or len(ids) > 20 or any(
                 not isinstance(item, str) or not item or len(item) > 40 for item in ids):
@@ -128,4 +130,18 @@ class Search:
         present = conn.execute(f"SELECT count(*) FROM versions WHERE id IN ({placeholders})", ids).fetchone()[0]
         if present != len(ids):
             raise ResearchError("至少一个指定文档版本不存在。")
+        return f"v.id IN ({placeholders})", tuple(ids)
+
+    @staticmethod
+    def revision_scope(conn, names, revisions):
+        """问题点名了版本、也能唯一定位到文档时，直接搜这些文档的该版本。"""
+        labels = ",".join("?" for _ in revisions)
+        marks = ",".join("?" for _ in names)
+        rows = conn.execute(
+            f"SELECT id FROM versions WHERE lower(revision) IN ({labels}) AND doc_key IN ({marks})",
+            (*revisions, *names)).fetchall()
+        ids = [row["id"] for row in rows]
+        if not ids:
+            return "v.id IN (SELECT NULL WHERE 0)", ()
+        placeholders = ",".join("?" for _ in ids)
         return f"v.id IN ({placeholders})", tuple(ids)
