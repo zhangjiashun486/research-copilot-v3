@@ -14,6 +14,13 @@ LIVE = re.compile(r"实时|此刻|现在.+源站|(?:源站|网站|官网).{0,36}
 REVISION = re.compile(r"(?<![A-Za-z0-9.])v\d+(?:\.\d+)*(?![A-Za-z0-9.])", re.I)
 ASCII_NAME = re.compile(r"[a-z][a-z0-9-]{3,}")
 
+# 相关度门槛。抽成模块常量，实验时只改这里，不必再抄一遍公式。
+BODY_SHARE_MIN = 0.35
+MATCHED_SHARE_MIN = 0.45
+RUN_BODY_MIN = 0.28
+FOCUS_MATCHED_MIN = 0.34
+
+
 
 def compact(text):
     return "".join(c for c in unicodedata.normalize("NFKC", text).casefold() if c.isalnum())
@@ -95,13 +102,16 @@ class Search:
             score = 0.56 * body_share + 0.29 * matched_share + min(0.13, 0.045 * run) + 0.02 / (1 + order)
             score += 0.07 * focus_hits / max(1, len(focus))
             relevant = len(body_terms) >= min(2, len(q_set)) and (
-                (body_share >= 0.35 and matched_share >= 0.45) or (run >= 2 and body_share >= 0.28))
+                (body_share >= BODY_SHARE_MIN and matched_share >= MATCHED_SHARE_MIN)
+                or (run >= 2 and body_share >= RUN_BODY_MIN))
             if quantity is not None:
                 matching_value = supports_quantity(item["text"], focus, quantity)
-                relevant = matching_value and (relevant or (focus_hits >= 3 and matched_share >= 0.34))
+                relevant = matching_value and (relevant or (focus_hits >= 3 and matched_share >= FOCUS_MATCHED_MIN))
             if required:
                 relevant = relevant and required.issubset(sequence)
             ranked.append({**item, "score": round(score, 4), "_relevant": relevant,
+                           "_bodyShare": round(body_share, 4), "_matchedShare": round(matched_share, 4),
+                           "_run": run, "_focusHits": focus_hits,
                            "_priority": score if strategy == "hybrid" else -order})
         ranked.sort(key=lambda item: -item["_priority"])
         return ranked[:limit]

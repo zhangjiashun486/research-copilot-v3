@@ -11,6 +11,10 @@ NAVIGATION = re.compile(r".{0,8}(?:见|参阅|参考|查看|链接)")
 LOCATION_QUESTION = re.compile(r"地址|链接|在哪|路径|下载|\burl\b", re.I)
 OLDER = re.compile(r"老版本|旧版本|历史版本|previous version", re.I)
 
+# 证据取用策略：top1 只看第 1 名；top3 在前三名里取第一个判定为相关的。
+GATES = ("top1", "top3")
+
+
 
 def choose_excerpt(evidence, question):
     text = evidence["text"]
@@ -106,7 +110,15 @@ class Research:
         self.search = Search(library)
         self.local_model = local_model
 
-    def ask(self, question, *, mode="extract", version_ids=None, strategy="hybrid"):
+    @staticmethod
+    def pick(found, gate):
+        window = found[:1] if gate == "top1" else found[:3]
+        for item in window:
+            if item["_relevant"] and len(item["text"]) >= 8:
+                return item
+        return None
+
+    def ask(self, question, *, mode="extract", version_ids=None, strategy="hybrid", gate="top1"):
         question = question.strip() if isinstance(question, str) else ""
         if not 4 <= len(question) <= 500:
             raise ResearchError("请输入 4 至 500 个字符的问题。")
@@ -124,15 +136,17 @@ class Research:
         if not version_ids and OLDER.search(question):
             report["reason"] = "请先固定要核对的历史版本。"
             return report
-        if not found or not found[0]["_relevant"] or len(found[0]["text"]) < 8:
+        if gate not in GATES:
+            raise ResearchError("未知的证据取用策略。")
+        chosen = self.pick(found, gate)
+        if chosen is None:
             return report
         if mode == "extract":
-            selected = evidence[0]
-            excerpt = choose_excerpt(selected, question)
+            excerpt = choose_excerpt(chosen, question)
             if excerpt is None:
                 return report
             report.update(status="answered", reason="根据匹配到的原文摘录。",
-                          claims=[{"text": excerpt, "citations": [citation(selected, excerpt)]}])
+                          claims=[{"text": excerpt, "citations": [citation(chosen, excerpt)]}])
             return report
         allowed = selectable_sources(found, question)
         if not allowed:
