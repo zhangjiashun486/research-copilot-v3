@@ -2,6 +2,7 @@
 
 import re
 
+from .evidence import relation_sources
 from .search import LIVE, Search
 from .text import ResearchError, focus_terms, quantity_pattern, query_terms, quote_options, supports_quantity, terms
 
@@ -138,17 +139,21 @@ class Research:
             return report
         if gate not in GATES:
             raise ResearchError("未知的证据取用策略。")
-        chosen = self.pick(found, gate)
+        related = relation_sources(question, found)
+        if related == []:
+            return report
+        chosen = self.pick(found, gate) if related is None else related[0]
         if chosen is None:
             return report
         if mode == "extract":
-            excerpt = choose_excerpt(chosen, question)
+            excerpt = chosen["quoteOptions"][0] if related else choose_excerpt(chosen, question)
             if excerpt is None:
                 return report
             report.update(status="answered", reason="根据匹配到的原文摘录。",
                           claims=[{"text": excerpt, "citations": [citation(chosen, excerpt)]}])
             return report
-        allowed = selectable_sources(found, question)
+        allowed = (selectable_sources(found, question) if related is None else
+                   [item for item in related if len(item["quoteOptions"][0]) <= 560])
         if not allowed:
             report["reason"] = "没有足够短且完整的匹配段落可交给本地模型；可改用离线摘录。"
             return report

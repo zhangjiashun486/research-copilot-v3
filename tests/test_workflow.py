@@ -133,6 +133,56 @@ class DocumentWorkflowTest(unittest.TestCase):
         self.assertEqual("answered", report["status"])
         self.assertIn("最多保留 100 条", report["claims"][0]["text"])
 
+    def test_replay_question_requires_the_result_and_query_path(self):
+        question = "预约系统 V2 重放占座时，得到第一次的结果还是最新状态？"
+        cases = (
+            ("沿用原键并提供相同参数会返回首次响应。查询接口可读取当前状态。", "answered"),
+            ("沿用原键并提供相同参数可以安全重试。查询接口可读取当前状态。", "insufficient"),
+            ("同键同输入不会返回首次响应。查询接口可读取当前状态。", "insufficient"),
+            ("同键同输入返回首次响应。另一个系统的查询接口可以读取当前状态。", "insufficient"),
+        )
+        for body, status in cases:
+            with self.subTest(body=body), TemporaryDirectory() as directory:
+                library = Library(Path(directory) / "test.sqlite3")
+                library.ingest("booking", "预约系统", "v2", "rules.md", body.encode())
+                report = Research(library).ask(question)
+                self.assertEqual(status, report["status"])
+                if status == "answered":
+                    self.assertEqual(body, report["claims"][0]["citations"][0]["quote"])
+
+    def test_identifier_origin_requires_a_construction_or_source(self):
+        question = "文件导入 V2 的任务 ID 从哪来？"
+        cases = (
+            ("任务 ID 由数据库序列分配。数据导入后可查看处理状态。", "answered"),
+            ("任务 ID 是可在 SHA-256 校验结束后查询的字段。", "insufficient"),
+            ("两次导入的任务 ID 相同，源文件没有变化。", "insufficient"),
+            ("文件 ID 由数据库序列分配。任务 ID 可在报告中查询。", "insufficient"),
+            ("任务 ID 不是文件内容的 SHA-256。", "insufficient"),
+            ("子任务 ID 由数据库序列分配。任务 ID 作为父级字段保存。", "insufficient"),
+        )
+        for body, status in cases:
+            with self.subTest(body=body), TemporaryDirectory() as directory:
+                library = Library(Path(directory) / "test.sqlite3")
+                library.ingest("ingest", "文件导入", "v2", "rules.md", body.encode())
+                report = Research(library).ask(question)
+                self.assertEqual(status, report["status"])
+                if status == "answered":
+                    self.assertEqual(body, report["claims"][0]["citations"][0]["quote"])
+
+    def test_model_only_receives_verified_identifier_origin(self):
+        source = "任务 ID 由数据库序列分配。"
+        self.add("v2", "# 文件导入\n\n任务 ID 是可查询的字段。\n\n" + source, title="文件导入")
+
+        def draft(question, evidence):
+            self.assertEqual([source], [quote for item in evidence for quote in item["quoteOptions"]])
+            return {"claims": [{"text": source, "citations": [
+                {"id": evidence[0]["id"], "quote": source}]}]}
+
+        reply = Research(self.library, draft).ask("文件导入 V2 的任务 ID 如何生成？", mode="model")
+        self.assertEqual("answered", reply["status"])
+        self.assertTrue(reply["modelInvoked"])
+
+
     def test_site_question_does_not_return_a_simulated_offline_measurement(self):
         self.add("v3", "# 回放\n\n- 第二批为模拟变化。游戏 100289 的评分从 8.9 降到 8.1。")
         report = Research(self.library).ask("TapTap 源站上游戏 100289 的评分是多少？")
