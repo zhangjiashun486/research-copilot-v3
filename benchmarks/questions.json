@@ -38,18 +38,18 @@
       "question": "TapTap 游戏目录 V2 导入原始 JSONL 后，有多少条标签关系？",
       "expected": "answer",
       "contains": "42,629 条标签关系",
-      "document": "tap-watch",
+      "document": "tap-catalog",
       "version": "v2",
-      "only": [{"key": "tap-watch", "version": "v2"}]
+      "only": [{"key": "tap-catalog", "version": "v2"}]
     },
     {
       "id": "tap-catalog-session-duration",
       "question": "TapTap 游戏目录 V2 的匿名设备会话有效期是多少天？",
       "expected": "answer",
       "contains": "会话有效期 30 天",
-      "document": "tap-watch",
+      "document": "tap-catalog",
       "version": "v2",
-      "only": [{"key": "tap-watch", "version": "v2"}, {"key": "research-evidence", "version": "v2"}]
+      "only": [{"key": "tap-catalog", "version": "v2"}, {"key": "research-evidence", "version": "v2"}]
     },
     {
       "id": "trip-last-seat-race",
@@ -129,7 +129,7 @@
       "id": "tap-no-v2-alert-threshold",
       "question": "TapTap 游戏目录 V2 的评论增量告警阈值是多少？",
       "expected": "abstain",
-      "only": [{"key": "tap-watch", "version": "v2"}]
+      "only": [{"key": "tap-catalog", "version": "v2"}]
     },
     {
       "id": "retail-no-airflow-schedule",

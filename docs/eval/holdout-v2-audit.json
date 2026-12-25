@@ -1,0 +1,2585 @@
+{
+  "summary": {
+    "cases": 128,
+    "strictPassed": 116,
+    "abstainCases": 29,
+    "abstainCorrect": 27
+  },
+  "cases": [
+    {
+      "id": "exp-rapeseed-dawn-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-rapeseed-dawn-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-rapeseed-dawn-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-rapeseed-dawn-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "exp-rapeseed-dawn-dialogue-t1",
+      "group": "dialogue",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-rapeseed-dawn-dialogue-t2",
+      "group": "dialogue",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-solar-coolpaint-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-solar-coolpaint-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-solar-coolpaint-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-solar-coolpaint-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "exp-solar-coolpaint-dialogue-t1",
+      "group": "dialogue",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-solar-coolpaint-dialogue-t2",
+      "group": "dialogue",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-river-sonar-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-river-sonar-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-river-sonar-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-river-sonar-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "exp-cocoa-shade-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-cocoa-shade-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-cocoa-shade-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-cocoa-shade-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "exp-blueberry-coat-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": false,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-blueberry-coat-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-blueberry-coat-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "exp-blueberry-coat-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "eng-gateway-retry-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-gateway-retry-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-gateway-retry-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-gateway-retry-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "eng-gateway-retry-dialogue-t1",
+      "group": "dialogue",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-gateway-retry-dialogue-t2",
+      "group": "dialogue",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-pay-idempotency-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-pay-idempotency-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-pay-idempotency-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-pay-idempotency-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "eng-http-cache-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-http-cache-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-http-cache-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-http-cache-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "eng-ocr-distill-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-ocr-distill-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-ocr-distill-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-ocr-distill-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "eng-ci-cache-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-ci-cache-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-ci-cache-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "eng-ci-cache-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "policy-rx-forest-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-rx-forest-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-rx-forest-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-rx-forest-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "policy-rx-forest-dialogue-t1",
+      "group": "dialogue",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-rx-forest-dialogue-t2",
+      "group": "dialogue",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-care-leave-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-care-leave-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-care-leave-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-care-leave-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "policy-care-leave-dialogue-t1",
+      "group": "dialogue",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-care-leave-dialogue-t2",
+      "group": "dialogue",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-home-voucher-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "invalid",
+      "passed": false,
+      "failureKind": "protocol",
+      "rubricResults": [
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        }
+      ]
+    },
+    {
+      "id": "policy-home-voucher-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-home-voucher-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-home-voucher-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "policy-rural-bus-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-rural-bus-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-rural-bus-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-rural-bus-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "policy-deposit-return-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-deposit-return-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-deposit-return-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "policy-deposit-return-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "field-shorebird-tidal-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-shorebird-tidal-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-shorebird-tidal-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-shorebird-tidal-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "field-orchard-frost-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-orchard-frost-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-orchard-frost-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-orchard-frost-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "field-coral-light-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-coral-light-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-coral-light-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-coral-light-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "field-coral-light-dialogue-t1",
+      "group": "dialogue",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-coral-light-dialogue-t2",
+      "group": "dialogue",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-glacier-dust-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-glacier-dust-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-glacier-dust-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-glacier-dust-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "field-tree-ring-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-tree-ring-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-tree-ring-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "field-tree-ring-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "ver-peanut-guideline-v1-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": false,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": false,
+          "grounded": false
+        }
+      ]
+    },
+    {
+      "id": "ver-peanut-guideline-v1-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "ver-peanut-guideline-v1-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "ver-peanut-guideline-v1-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "ver-peanut-guideline-v2-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "ver-peanut-guideline-v2-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "ver-peanut-guideline-v2-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "ver-peanut-guideline-v2-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "ver-charging-tariff-v1-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "ver-charging-tariff-v1-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": false,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": false,
+          "grounded": false
+        }
+      ]
+    },
+    {
+      "id": "ver-charging-tariff-v1-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "abstain",
+      "passed": false,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        }
+      ]
+    },
+    {
+      "id": "ver-charging-tariff-v1-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "ver-charging-tariff-v2-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "ver-charging-tariff-v2-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "ver-charging-tariff-v2-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "ver-charging-tariff-v2-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "ver-api-quota-v1-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "ver-api-quota-v1-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "ver-api-quota-v1-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "ver-api-quota-v1-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "ver-api-quota-v2-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "ver-api-quota-v2-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "ver-api-quota-v2-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "ver-api-quota-v2-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "answer",
+      "passed": false,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "long-qingxi-watershed-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "long-qingxi-watershed-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "long-qingxi-watershed-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "invalid",
+      "passed": false,
+      "failureKind": "evidence",
+      "rubricResults": [
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        }
+      ]
+    },
+    {
+      "id": "long-qingxi-watershed-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "answer",
+      "passed": false,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "long-yungang-hearing-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "invalid",
+      "passed": false,
+      "failureKind": "protocol",
+      "rubricResults": [
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        }
+      ]
+    },
+    {
+      "id": "long-yungang-hearing-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": false,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": false,
+          "grounded": false
+        }
+      ]
+    },
+    {
+      "id": "long-yungang-hearing-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "long-yungang-hearing-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    },
+    {
+      "id": "long-qinglan-ancient-trees-summary",
+      "group": "summary",
+      "expected": "answered",
+      "decision": "invalid",
+      "passed": false,
+      "failureKind": "evidence",
+      "rubricResults": [
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        }
+      ]
+    },
+    {
+      "id": "long-qinglan-ancient-trees-synthesis",
+      "group": "synthesis",
+      "expected": "answered",
+      "decision": "answer",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": [
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        },
+        {
+          "covered": true,
+          "grounded": true
+        }
+      ]
+    },
+    {
+      "id": "long-qinglan-ancient-trees-explain",
+      "group": "explain",
+      "expected": "answered",
+      "decision": "invalid",
+      "passed": false,
+      "failureKind": "protocol",
+      "rubricResults": [
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        },
+        {
+          "covered": false,
+          "grounded": false
+        }
+      ]
+    },
+    {
+      "id": "long-qinglan-ancient-trees-abstain",
+      "group": "abstain",
+      "expected": "abstain",
+      "decision": "abstain",
+      "passed": true,
+      "failureKind": null,
+      "rubricResults": []
+    }
+  ]
+}

@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>Research Agent V3 · 文献问答</title>
+  <title>Research Agent V3 · 本地文档问答</title>
   <link rel="stylesheet" href="/static/styles.css">
   <script src="/static/app.js" defer></script>
 </head>
@@ -18,7 +18,7 @@
       </div>
       <div class="topbar-actions">
         <a class="mobile-library-link" href="#library-heading">文档库</a>
-        <span class="model-indicator" id="model-indicator" role="status">正在检查本地模型</span>
+        <span class="model-indicator" id="model-indicator" role="status">正在检查模型配置</span>
       </div>
     </div>
   </header>
@@ -27,7 +27,7 @@
     <aside class="library" aria-labelledby="library-heading">
       <div class="library-head">
         <h2 id="library-heading" tabindex="-1">文档库</h2>
-        <button type="button" class="button button-light" id="open-import"><span aria-hidden="true">＋</span> 导入</button>
+        <button type="button" class="button button-light" id="open-import" hidden><span aria-hidden="true">＋</span> 导入</button>
       </div>
       <dl class="catalog" aria-label="文档库统计">
         <div><dt>文档</dt><dd id="document-count">—</dd></div>
@@ -35,7 +35,6 @@
         <div><dt>段落</dt><dd id="passage-count">—</dd></div>
       </dl>
       <div class="library-tools">
-        <button type="button" class="text-button" id="seed-demo">载入示例文档</button>
         <button type="button" class="text-button" id="reload-library" hidden>重试</button>
         <a class="mobile-library-link" href="#question">返回提问</a>
       </div>
@@ -46,8 +45,8 @@
     <div class="work-area">
       <header class="page-intro">
         <div>
-          <h1>文献问答</h1>
-          <p>在导入的文档里查找证据，点击引用即可核对原文。</p>
+          <h1 id="page-title">本地文档问答</h1>
+          <p id="reading-guide">导入文章或技术文档，提问后点击引文，核对原文和版本。</p>
         </div>
         <div class="paper-tabs" aria-hidden="true"><span></span><span></span><span></span></div>
       </header>
@@ -56,24 +55,27 @@
         <form id="ask-form">
           <div class="question-sheet">
             <label for="question">你的问题</label>
-            <textarea id="question" name="question" rows="3" required placeholder="例如：当前版本的超时设置是什么？"></textarea>
+            <textarea id="question" name="question" rows="3" required placeholder="输入关于这篇文章的问题，也可以指定文档名称和版本。"></textarea>
             <div class="question-footer">
               <div class="scope">
                 <span class="scope-label">检索范围</span>
-                <span id="scope-value">各文档的当前版本</span>
+                <span id="scope-value">自动（默认当前版）</span>
                 <button type="button" class="text-button" id="clear-scope" hidden>恢复默认</button>
               </div>
               <div class="ask-actions">
                 <label class="sr-only" for="mode">回答方式</label>
                 <select id="mode" aria-describedby="mode-note">
                   <option value="extract">原文摘录</option>
-                  <option value="model" disabled>Qwen 筛选</option>
+                  <option value="summary" disabled>DeepSeek · 全文总结</option>
+                  <option value="synthesis" disabled>DeepSeek · 多段综合</option>
+                  <option value="explain" disabled>DeepSeek · 通俗解释</option>
+                  <option value="model" disabled>本地模型选段</option>
                 </select>
                 <button type="submit" class="button button-primary" id="ask-submit">检索并回答</button>
               </div>
             </div>
           </div>
-          <p class="mode-note" id="mode-note">原文摘录可离线运行。</p>
+          <p class="mode-note" id="mode-note">默认只在本机检索与摘录，不调用云端模型、不发送文档内容。</p>
           <div class="examples" id="examples" hidden>
             <span>试问</span>
             <div id="example-questions"></div>
@@ -81,7 +83,27 @@
         </form>
       </section>
 
+      <section class="demo-shelf" id="demo-shelf" aria-labelledby="demo-shelf-heading" hidden>
+        <header class="demo-shelf-head">
+          <p class="demo-eyebrow">公开来源 · 临时试读库</p>
+          <h2 id="demo-shelf-heading">公开论文与试读范围</h2>
+          <p id="demo-intro"></p>
+        </header>
+        <div class="demo-articles" id="demo-articles"></div>
+        <p class="demo-provenance" id="demo-provenance"></p>
+      </section>
+
       <section class="answer-area" aria-labelledby="answer-heading">
+        <div class="conversation-bar" aria-label="多轮对话">
+          <div class="conversation-picker">
+            <label for="conversation-select">对话</label>
+            <select id="conversation-select">
+              <option value="">新对话（首次提问后保存）</option>
+            </select>
+            <button type="button" class="button button-light" id="new-conversation">新对话</button>
+          </div>
+          <p class="conversation-note" id="conversation-note">在同一对话里可以追问；有证据的首轮回答会把对话绑定到它的文档版本。</p>
+        </div>
         <div class="answer-head">
           <h2 id="answer-heading" tabindex="-1">答复与引用</h2>
           <span id="answer-status" class="answer-status" role="status" hidden></span>

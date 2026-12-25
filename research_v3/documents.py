@@ -9,11 +9,14 @@ import re
 import sqlite3
 from uuid import uuid4
 
-from .text import MAX_BYTES, ResearchError, extract, terms
+from .demo import demo_entries, move_snapshot
+from .text import MAX_BYTES, ResearchError, extract, normalized_page_selection, terms
 
 
 KEY = re.compile(r"[a-z0-9][a-z0-9-]{0,47}\Z")
 FORMATS = {"md", "txt", "pdf"}
+ALL_PAGES = "all"
+UNKNOWN_SELECTION = "unknown"
 SCHEMA = """
 CREATE TABLE IF NOT EXISTS documents (
     doc_key TEXT PRIMARY KEY, title TEXT NOT NULL, active_version TEXT
@@ -21,7 +24,7 @@ CREATE TABLE IF NOT EXISTS documents (
 CREATE TABLE IF NOT EXISTS versions (
     id TEXT PRIMARY KEY, doc_key TEXT NOT NULL REFERENCES documents(doc_key),
     title TEXT NOT NULL, revision TEXT NOT NULL, filename TEXT NOT NULL, format TEXT NOT NULL,
-    sha TEXT NOT NULL, created TEXT NOT NULL,
+    sha TEXT NOT NULL, selected_pages TEXT NOT NULL, created TEXT NOT NULL,
     UNIQUE (doc_key, revision)
 );
 CREATE TABLE IF NOT EXISTS passages (
@@ -31,9 +34,20 @@ CREATE TABLE IF NOT EXISTS passages (
 );
 CREATE INDEX IF NOT EXISTS passages_version ON passages(version_id,rowid);
 CREATE VIRTUAL TABLE IF NOT EXISTS passage_search USING fts5(body_tokens, heading_tokens, title_tokens);
+CREATE TABLE IF NOT EXISTS conversations (
+    id TEXT PRIMARY KEY, title TEXT NOT NULL,
+    version_id TEXT REFERENCES versions(id) ON DELETE SET NULL,
+    created TEXT NOT NULL, updated TEXT NOT NULL
+);
+CREATE TABLE IF NOT EXISTS turns (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    conversation_id TEXT NOT NULL REFERENCES conversations(id) ON DELETE CASCADE,
+    question TEXT NOT NULL, mode TEXT NOT NULL, result TEXT NOT NULL, created TEXT NOT NULL
+);
+CREATE INDEX IF NOT EXISTS turns_conversation ON turns(conversation_id,id);
 """
 META = """
-    SELECT v.id,v.title,v.revision,v.sha,v.format,v.filename,v.created,
+    SELECT v.id,v.title,v.revision,v.sha,v.format,v.filename,v.created,v.selected_pages,
            d.active_version,(SELECT count(*) FROM passages WHERE version_id=v.id) AS passage_count
     FROM versions v JOIN documents d ON d.doc_key=v.doc_key
 """
@@ -47,6 +61,13 @@ class Library:
         with self.connect() as conn:
             conn.execute("PRAGMA journal_mode=WAL")
             conn.executescript(SCHEMA)
+            columns = {row["name"] for row in conn.execute("PRAGMA table_info(versions)")}
+            if "selected_pages" not in columns:
+                conn.execute(f"ALTER TABLE versions ADD COLUMN selected_pages TEXT NOT NULL "
+                             f"DEFAULT '{UNKNOWN_SELECTION}'")
+                # Text formats never accept a page selection, so their legacy rows are unambiguous.
+                conn.execute("UPDATE versions SET selected_pages=? WHERE format IN ('md','txt')",
+                             (ALL_PAGES,))
 
     @contextmanager
     def connect(self, *, transaction=None):
@@ -57,16 +78,22 @@ class Library:
             if transaction:
                 connection.execute(transaction)
             yield connection
-            if transaction:
+            if connection.in_transaction:
                 connection.commit()
         except BaseException:
-            if transaction:
+            if connection.in_transaction:
                 connection.rollback()
             raise
         finally:
             connection.close()
 
-    def ingest(self, key, title, revision, filename, data):
+    def ingest(self, key, title, revision, filename, data, *, selected_pages=None):
+        # Standalone uploads acquire the write lock only after parsing.
+        with self.connect() as conn:
+            return self._ingest(conn, key, title, revision, filename, data,
+                                selected_pages=selected_pages)
+
+    def _ingest(self, conn, key, title, revision, filename, data, *, selected_pages=None):
         if not isinstance(key, str) or not KEY.fullmatch(key):
             raise ResearchError("文档代号需要 1 至 48 位小写字母、数字或短横线。")
         title = title.strip() if isinstance(title, str) else ""
@@ -80,39 +107,47 @@ class Library:
         if not isinstance(data, bytes) or not 1 <= len(data) <= MAX_BYTES:
             raise ResearchError("文件不能为空且不能超过 8 MiB。", 413)
         sha = hashlib.sha256(data).hexdigest()
-        with self.connect() as conn:
-            reused = self._reused(conn, key, revision, sha)
+        scope = normalized_page_selection(extension, data, selected_pages=selected_pages)
+        selection = ALL_PAGES if scope is None else json.dumps(scope, separators=(",", ":"))
+        reused = self._reused(conn, key, revision, sha, selection)
+        if reused:
+            return reused
+        passages = extract(extension, data, selected_pages=scope)
+        if not conn.in_transaction:
+            conn.execute("BEGIN IMMEDIATE")
+            # Another importer might have published this version while we parsed.
+            reused = self._reused(conn, key, revision, sha, selection)
             if reused:
                 return reused
-        passages = extract(extension, data)
-        with self.connect(transaction="BEGIN IMMEDIATE") as conn:
-            reused = self._reused(conn, key, revision, sha)
-            if reused:
-                return reused
-            version_id = uuid4().hex
-            stamped = datetime.now(timezone.utc).isoformat()
-            conn.execute("INSERT OR IGNORE INTO documents(doc_key,title) VALUES (?,?)", (key, title))
+        version_id = uuid4().hex
+        stamped = datetime.now(timezone.utc).isoformat()
+        conn.execute("INSERT OR IGNORE INTO documents(doc_key,title) VALUES (?,?)", (key, title))
+        conn.execute("""
+            INSERT INTO versions(id,doc_key,title,revision,filename,format,sha,selected_pages,created)
+            VALUES (?,?,?,?,?,?,?,?,?)
+            """, (version_id, key, title, revision, filename, extension, sha, selection, stamped))
+        for i, passage in enumerate(passages, 1):
+            cursor = conn.execute("""
+                INSERT INTO passages(id,version_id,heading,location,body) VALUES (?,?,?,?,?)
+                """, (f"{version_id}-{i}", version_id, passage.heading, passage.location, passage.text))
             conn.execute("""
-                INSERT INTO versions(id,doc_key,title,revision,filename,format,sha,created)
-                VALUES (?,?,?,?,?,?,?,?)
-                """, (version_id, key, title, revision, filename, extension, sha, stamped))
-            for i, passage in enumerate(passages, 1):
-                cursor = conn.execute("""
-                    INSERT INTO passages(id,version_id,heading,location,body) VALUES (?,?,?,?,?)
-                    """, (f"{version_id}-{i}", version_id, passage.heading, passage.location, passage.text))
-                conn.execute("""
-                    INSERT INTO passage_search(rowid,body_tokens,heading_tokens,title_tokens) VALUES (?,?,?,?)
-                    """, (cursor.lastrowid, " ".join(terms(passage.text)), " ".join(terms(passage.heading)),
-                          " ".join(terms(f"{title} {revision}"))))
-            conn.execute("UPDATE documents SET title=?,active_version=? WHERE doc_key=?", (title, version_id, key))
-            return {**self._version(conn.execute(META + " WHERE v.id=?", (version_id,)).fetchone()), "reused": False}
+                INSERT INTO passage_search(rowid,body_tokens,heading_tokens,title_tokens) VALUES (?,?,?,?)
+                """, (cursor.lastrowid, " ".join(terms(passage.text)), " ".join(terms(passage.heading)),
+                      " ".join(terms(f"{title} {revision}"))))
+        conn.execute("UPDATE documents SET title=?,active_version=? WHERE doc_key=?", (title, version_id, key))
+        return {**self._version(conn.execute(META + " WHERE v.id=?", (version_id,)).fetchone()), "reused": False}
 
-    def _reused(self, conn, key, revision, sha):
+    def _reused(self, conn, key, revision, sha, selection):
         row = conn.execute(META + " WHERE v.doc_key=? AND v.revision=?", (key, revision)).fetchone()
         if row is None:
             return None
         if row["sha"] != sha:
             raise ResearchError("同名版本已登记了不同内容，请使用新版本号。", 409)
+        stored = row["selected_pages"]
+        if stored == UNKNOWN_SELECTION:
+            raise ResearchError("同名版本来自旧索引，未记录选读页范围，无法确认可否复用；请使用新版本号。", 409)
+        if stored != selection:
+            raise ResearchError("同名版本已登记了不同的选读页范围，请使用新版本号。", 409)
         return {**self._version(row), "reused": True}
 
     @staticmethod
@@ -155,13 +190,13 @@ class Library:
                 "filename": row["filename"], "heading": row["heading"]}
 
     def seed(self, directory):
-        manifest = json.loads((directory / "manifest.json").read_text(encoding="utf-8-sig"))
-        root = directory.resolve()
-        for item in manifest["documents"]:
-            source = (root / item["file"]).resolve()
-            if not source.is_relative_to(root):
-                raise ResearchError("演示来源必须位于语料目录内。")
-            with source.open("rb") as file:
-                data = file.read(MAX_BYTES + 1)
-            self.ingest(item["key"], item["title"], item["version"], source.name, data)
+        with self.connect(transaction="BEGIN IMMEDIATE") as conn:
+            for item, source, data in demo_entries(directory):
+                expected = item.get("sha256")
+                if expected and hashlib.sha256(data).hexdigest() != expected.lower():
+                    raise ResearchError(f"来源文件 {item['file']} 与清单的 SHA-256 不一致。", 409)
+                if item.get("previousKey"):
+                    move_snapshot(conn, item, data)
+                self._ingest(conn, item["key"], item["title"], item["version"], source.name, data,
+                             selected_pages=item.get("selectedPages"))
         return self.overview()

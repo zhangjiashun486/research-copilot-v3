@@ -3,3 +3,5 @@ __pycache__/
 .pytest_cache/
 *.sqlite*
 *.pyc
+/docs/eval/generation-*.json
+/benchmarks/generation-blind-*.json

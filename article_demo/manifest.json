@@ -1,0 +1,12 @@
+{
+  "examples": [
+    "缓存实验的样本量是多少次请求？",
+    "缓存实验 V1 的样本量是多少次请求？",
+    "为什么要把首次访问单独统计？",
+    "缓存实验使用了什么型号的处理器？"
+  ],
+  "documents": [
+    {"key": "cache-study", "title": "缓存实验", "version": "v1", "file": "cache-study-v1.md"},
+    {"key": "cache-study", "title": "缓存实验", "version": "v2", "file": "cache-study-v2.md"}
+  ]
+}

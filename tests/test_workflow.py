@@ -3,6 +3,7 @@ import hashlib
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from research_v3.text import terms
 
 from research_v3.answers import Research
 from research_v3.documents import Library, ResearchError
@@ -10,6 +11,9 @@ from research_v3.local_model import LocalModel
 
 
 class DocumentWorkflowTest(unittest.TestCase):
+    def test_space_splits_the_search_words(self):
+        self.assertEqual(terms("今天 天气"), ["今天", "天气"])
+
     def setUp(self):
         self.root = TemporaryDirectory()
         self.addCleanup(self.root.cleanup)

@@ -101,13 +101,36 @@ def supports_quantity(text, focus, pattern):
     return False
 
 
-def _text_pages(extension, data):
-    if extension in {"md", "txt"}:
-        try:
-            val = data.decode("utf-8-sig")
-        except UnicodeError as error:
-            raise ResearchError("文本文件需要使用 UTF-8 编码。") from error
-        return [(None, val)]
+def _selected_pages(selected):
+    """Validate an explicit, ordered page selection before touching a PDF."""
+    if selected is None:
+        return None
+    if (not isinstance(selected, (list, tuple)) or not selected
+            or any(type(page) is not int for page in selected)
+            or any(a >= b for a, b in zip(selected, selected[1:]))):
+        raise ResearchError("选读页码须为不重复、升序的正整数页码列表。", 422)
+    if selected[0] < 1:
+        raise ResearchError("选读页码须从第 1 页起。", 422)
+    return tuple(selected)
+
+
+def normalized_page_selection(extension, data, *, selected_pages=None):
+    """Validate page bounds before reuse; all pages has the same canonical scope."""
+    if selected_pages is not None and extension not in {"pdf"}:
+        raise ResearchError("选读页码仅适用于 PDF 文档。", 422)
+    pages = _selected_pages(selected_pages)
+    if extension != "pdf":
+        return None
+    reader = _pdf_reader(data)
+    total = len(reader.pages)
+    if pages is not None and pages[-1] > total:
+        raise ResearchError(f"选读页码超出 PDF 范围（共 {total} 页）。", 422)
+    if pages is not None and len(pages) == total:
+        return None
+    return pages
+
+
+def _pdf_reader(data):
     try:
         from pypdf import PdfReader
     except ImportError as error:
@@ -116,9 +139,33 @@ def _text_pages(extension, data):
         reader = PdfReader(BytesIO(data))
         if reader.is_encrypted or len(reader.pages) > 120:
             raise ResearchError("PDF 须未加密且最多 120 页。", 422)
+        return reader
+    except ResearchError:
+        raise
+    except Exception as error:
+        raise ResearchError("无法读取 PDF 的文字，请检查文件结构。", 422) from error
+
+
+def _text_pages(extension, data, selected_pages=None):
+    if selected_pages is not None and extension not in {"pdf"}:
+        raise ResearchError("选读页码仅适用于 PDF 文档。", 422)
+    selected_pages = _selected_pages(selected_pages)
+    if extension in {"md", "txt"}:
+        try:
+            val = data.decode("utf-8-sig")
+        except UnicodeError as error:
+            raise ResearchError("文本文件需要使用 UTF-8 编码。") from error
+        return [(None, val)]
+    reader = _pdf_reader(data)
+    try:
+        total = len(reader.pages)
+        if selected_pages is not None and selected_pages[-1] > total:
+            raise ResearchError(f"选读页码超出 PDF 范围（共 {total} 页）。", 422)
         pages = []
         length = 0
-        for number, page in enumerate(reader.pages, start=1):
+        numbers = selected_pages if selected_pages is not None else range(1, total + 1)
+        for number in numbers:
+            page = reader.pages[number - 1]
             text = page.extract_text() or ""
             length += len(text)
             if length > MAX_TEXT:
@@ -131,9 +178,9 @@ def _text_pages(extension, data):
         raise ResearchError("无法读取 PDF 的文字，请检查文件结构。", 422) from error
 
 
-def extract(extension, data):
+def extract(extension, data, *, selected_pages=None):
     result = []
-    for page, text in _text_pages(extension, data):
+    for page, text in _text_pages(extension, data, selected_pages):
         if len(text) > MAX_TEXT:
             raise ResearchError("文档抽取后的文字超过上限。", 422)
         result.extend(_blocks(text, extension == "md", page))

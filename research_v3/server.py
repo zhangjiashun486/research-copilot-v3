@@ -5,17 +5,15 @@ from binascii import Error as Base64Error
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
 import logging
-from pathlib import Path
 from urllib.parse import unquote, urlsplit
 
 from .answers import Research
-from .evaluate import load_questions
+from .demo import (PUBLIC_ARTICLE_DEMO, REGRESSION_CORPUS, ROOT, format_pages,
+                   read_manifest)
+from .generation import DeepSeek, api_key
 from .text import MAX_BYTES, ResearchError
 
 
-ROOT = Path(__file__).resolve().parents[1]
-DEMO = ROOT / "demo_corpus"
-QUESTIONS = ROOT / "benchmarks" / "questions.json"
 MAX_BODY = (MAX_BYTES * 4 // 3) + 8192
 STATIC = {
     "/": ("index.html", "text/html; charset=utf-8"),
@@ -24,8 +22,9 @@ STATIC = {
 }
 
 
-def serve(library, port, local_model=None):
-    research = Research(library, local_model)
+def make_handler(library, local_model=None, *, article_demo=False):
+    key = api_key()
+    research = Research(library, local_model, DeepSeek(key) if key else None)
 
     class Handler(BaseHTTPRequestHandler):
         def setup(self):
@@ -40,6 +39,7 @@ def serve(library, port, local_model=None):
 
         def dispatch(self, is_post):
             try:
+                port = self.server.server_address[1]
                 if self.headers.get("Host", "").lower() not in {f"127.0.0.1:{port}", f"localhost:{port}"}:
                     raise ResearchError("此服务仅支持本机地址。", 403)
                 origin = self.headers.get("Origin")
@@ -57,7 +57,10 @@ def serve(library, port, local_model=None):
                     payload = self.post(path)
                 else:
                     payload = self.get(path)
-                self.json_reply(payload, 201 if is_post and path == "/api/documents" and not payload["reused"] else 200)
+                created = is_post and (
+                    path == "/api/conversations" or (
+                        path == "/api/documents" and not payload["reused"]))
+                self.json_reply(payload, 201 if is_post and created else 200)
             except ResearchError as error:
                 self.json_reply({"detail": str(error)}, error.status)
             except (BrokenPipeError, ConnectionResetError):
@@ -71,21 +74,35 @@ def serve(library, port, local_model=None):
                 return self.overview()
             if path == "/api/documents":
                 return library.documents()
+            if path == "/api/conversations":
+                return research.conversations.list()
+            if path == "/api/demo":
+                if not article_demo:
+                    raise ResearchError("公开试读清单仅在演示模式提供。", 404)
+                return self.demo_info()
             if path == "/api/examples":
-                return [{"question": item["question"]} for item in load_questions(QUESTIONS)
-                        if item["expected"] == "answer" and not item.get("only")][:5]
+                if not article_demo:
+                    return []
+                return self.demo_info()["examples"]
             if path.startswith("/api/passages/"):
                 return library.passage(unquote(path[len("/api/passages/"):]))
+            if path.startswith("/api/conversations/"):
+                return research.conversations.get(unquote(path[len("/api/conversations/"):]))
             raise ResearchError("未找到该资源。", 404)
 
         def post(self, path):
+            if article_demo and path in {"/api/demo/seed", "/api/documents"}:
+                raise ResearchError("试读使用临时库。请在个人文档库中导入文章。", 409)
             if path == "/api/demo/seed":
-                library.seed(DEMO)
+                library.seed(REGRESSION_CORPUS)
                 return self.overview()
             if path == "/api/ask":
                 data = self.body(64 * 1024)
-                return research.ask(data.get("question"), mode=data.get("mode", "extract"),
-                                    version_ids=data.get("versionIds"))
+                return research.ask(data.get("question"), mode=data.get("mode"),
+                                    version_ids=data.get("versionIds"),
+                                    conversation_id=data.get("conversationId"))
+            if path == "/api/conversations":
+                return research.conversations.create(self.body(4096).get("versionId"))
             if path == "/api/documents":
                 data = self.body(MAX_BODY)
                 encoded = data.get("dataBase64")
@@ -117,7 +134,67 @@ def serve(library, port, local_model=None):
             return value
 
         def overview(self):
-            return {**library.overview(), "modelConfigured": local_model is not None}
+            return {**library.overview(), "modelConfigured": local_model is not None, "articleDemo": article_demo,
+                    "cloudConfigured": research.generator is not None}
+
+        def demo_info(self):
+            manifest = read_manifest(PUBLIC_ARTICLE_DEMO)
+            indexed = {}
+            for document in library.documents():
+                for version in document["versions"]:
+                    indexed[(document["key"], version["version"])] = (document, version)
+            articles = {}
+            by_ref = {}
+            for item in manifest.get("documents", []):
+                ref = (item.get("key"), item.get("version"))
+                found = indexed.get(ref)
+                if not found or found[1]["sha256"] != str(item.get("sha256") or "").lower():
+                    raise ResearchError("公开试读库未载入清单指定的版本。", 503)
+                document, version = found
+                pages = item.get("selectedPages")
+                page_count = item.get("pageCount")
+                if (not isinstance(pages, list) or not pages
+                        or any(type(page) is not int for page in pages)
+                        or pages != sorted(set(pages))
+                        or type(page_count) is not int or not 1 <= pages[0] <= pages[-1] <= page_count):
+                    raise ResearchError("公开试读清单的选读页码无效。", 503)
+                entry = {
+                    "documentKey": document["key"], "versionId": version["id"],
+                    "title": item["title"], "version": item["version"],
+                    "authors": item.get("authors", []),
+                    "sourceUrl": item["sourceUrl"], "pdfUrl": item.get("pdfUrl"),
+                    "firstSubmitted": item["firstSubmitted"], "versionDate": item["versionDate"],
+                    "license": item["license"], "licenseUrl": item["licenseUrl"],
+                    "sha256": item["sha256"], "selectedPages": pages,
+                    "pageCount": page_count,
+                    "selectedPagesLabel": format_pages(pages),
+                    "passageCount": version["passages"], "active": version["active"],
+                }
+                article = articles.setdefault(document["key"], {
+                    "key": document["key"], "title": item["title"],
+                    "authors": item.get("authors", []), "versions": [],
+                })
+                article["title"] = item["title"]
+                article["versions"].append(entry)
+                by_ref[ref] = entry
+            examples = []
+            for example in manifest.get("examples", []):
+                ref = (example.get("documentKey"), example.get("version"))
+                target = by_ref.get(ref)
+                if target is None or not isinstance(example.get("question"), str):
+                    raise ResearchError("公开试读清单的示例未指向已载入版本。", 503)
+                examples.append({
+                    "question": example["question"], "documentKey": target["documentKey"],
+                    "documentTitle": target["title"], "version": target["version"],
+                    "versionId": target["versionId"], "selectedPages": target["selectedPages"],
+                    "selectedPagesLabel": target["selectedPagesLabel"],
+                })
+            return {
+                "name": manifest.get("name", ""), "description": manifest.get("description", ""),
+                "verifiedAt": manifest.get("verifiedAt", ""),
+                "provenance": manifest.get("provenance", ""),
+                "articles": list(articles.values()), "examples": examples,
+            }
 
         def json_reply(self, value, code):
             self.reply(json.dumps(value, ensure_ascii=False).encode("utf-8"), code,
@@ -135,6 +212,11 @@ def serve(library, port, local_model=None):
             if value:
                 self.wfile.write(value)
 
-    with ThreadingHTTPServer(("127.0.0.1", port), Handler) as server:
+    return Handler
+
+
+def serve(library, port, local_model=None, *, article_demo=False):
+    handler = make_handler(library, local_model, article_demo=article_demo)
+    with ThreadingHTTPServer(("127.0.0.1", port), handler) as server:
         print(f"研究工作台 http://127.0.0.1:{port}/", flush=True)
         server.serve_forever()

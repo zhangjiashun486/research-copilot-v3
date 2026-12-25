@@ -1,0 +1,3 @@
+benchmarks/*.json text eol=lf
+benchmarks/generation-holdout-*.json -text
+*.pdf binary
